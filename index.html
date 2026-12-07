@@ -1,1898 +1,2535 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0B0A0F" />
-<title>AirSilo — Utilities, unplugged.</title>
-<meta name="description" content="AirSilo is a collection of private, offline-first tools — PixFlux, PaperFlow, CropFlow, QrFlux, CryptSilo, PrismPick and more. All processed locally in your browser. No uploads, no tracking, no ads." />
-<meta name="keywords" content="offline tools, image converter, pixflux, paperflow, cropflow, qrflux, cryptsilo, prismpick, private tools" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirSilo — Utilities, Unplugged. 100% Offline Tools</title>
+  <meta name="description" content="AirSilo builds standalone offline HTML tools and lightweight desktop apps. No sign-in, no tracking, no file uploads, no internet required." />
+  <link rel="canonical" href="https://airsilo.space/" />
+  <meta property="og:title" content="AirSilo — Utilities, Unplugged." />
+  <meta property="og:description" content="Private offline tools. Zero uploads, zero sign-in, zero tracking." />
+  <meta property="og:url" content="https://airsilo.space/" />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070B09" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='5' y1='8' x2='31' y2='27' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23BEF264'/%3E%3Cstop offset='0.55' stop-color='%2322D3EE'/%3E%3Cstop offset='1' stop-color='%2334D399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='%23070B09'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M10.5 26.5A5.5 5.5 0 0 1 9 15.71A8.2 8.2 0 0 1 25.4 15.5A5.5 5.5 0 0 1 25.5 26.5H10.5ZM19.3 10.6L13.6 18.4H17.4L16.1 24.2L22 16.2H18.2L19.3 10.6Z' fill='url(%23g)'/%3E%3C/svg%3E" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" />
+  <!-- Stylish Display + Clean UI + Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C4B5FD'/%3E%3Cstop offset='0.5' stop-color='%236EE7B7'/%3E%3Cstop offset='1' stop-color='%23FBCFE8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 20 Q20 14 26 14 H38 Q44 14 44 20 V46 Q44 52 38 52 H26 Q20 52 20 46 Z' fill='%230B0A0F'/%3E%3Crect x='24' y='24' width='16' height='2' rx='1' fill='%236EE7B7'/%3E%3Crect x='24' y='32' width='16' height='2' rx='1' fill='%236EE7B7'/%3E%3Crect x='24' y='40' width='16' height='2' rx='1' fill='%236EE7B7'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <!-- React 18 & Babel Standalone (Zero-build single HTML deployment for Cloudflare Pages) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-<style>
-/* ============================================================
-   AirSilo v3 — Material 3 Expressive · Dark only
-   ============================================================ */
+  <style>
+    :root {
+      --bg: #070b09;
+      --bg-subtle: #0d1511;
+      --surface: #0e1713;
+      --surface-elevated: #14221c;
+      --surface-glass: rgba(7, 11, 9, 0.8);
+      --text: #f2fbf6;
+      --text-muted: #a6c3b4;
+      --text-soft: #759485;
+      --border: rgba(190, 242, 100, 0.14);
+      --border-strong: rgba(190, 242, 100, 0.3);
 
-:root {
-  color-scheme: dark;
+      /* Neon Dark Theme: Light Lemon Green Primary + Multi-Color Neon Accents */
+      --primary: #bef264;
+      --primary-hover: #d9f99d;
+      --primary-deep: #071409;
+      --primary-soft: rgba(190, 242, 100, 0.11);
+      --primary-border: rgba(190, 242, 100, 0.34);
 
-  --primary: #C4B5FD;
-  --on-primary: #2E1065;
-  --primary-container: #5B21B6;
-  --on-primary-container: #EDE9FE;
+      --accent: #22d3ee;
+      --accent-soft: rgba(34, 211, 238, 0.12);
+      --neon-violet: #c084fc;
+      --neon-pink: #f472b6;
+      --neon-amber: #fbbf24;
+      --neon-mint: #34d399;
 
-  --secondary: #6EE7B7;
-  --on-secondary: #064E3B;
-  --secondary-container: #065F46;
-  --on-secondary-container: #A7F3D0;
+      --beta-bg: rgba(251, 191, 36, 0.12);
+      --beta-text: #fcd34d;
+      --beta-border: rgba(251, 191, 36, 0.38);
 
-  --tertiary: #FBCFE8;
-  --on-tertiary: #831843;
-  --tertiary-container: #9D174D;
-  --on-tertiary-container: #FCE7F3;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 14px 36px -10px rgba(0, 0, 0, 0.7), 0 0 24px -6px rgba(190, 242, 100, 0.18);
+      --shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.85), 0 0 40px -10px rgba(34, 211, 238, 0.16);
 
-  --error: #FCA5A5;
-  --on-error: #450A0A;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
 
-  --surface: #0B0A0F;
-  --surface-container-lowest: #08070C;
-  --surface-container-low: #12101A;
-  --surface-container: #181624;
-  --surface-container-high: #221F30;
-  --surface-container-highest: #2C2838;
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-  --on-surface: #E8E2F0;
-  --on-surface-variant: #C8BFD8;
-  --outline: #8B82A0;
-  --outline-variant: #3D3650;
+    html {
+      scroll-behavior: smooth;
+    }
 
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
-  --r-xxl: 40px;
-  --r-full: 999px;
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-  --ease-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --ease-std: cubic-bezier(0.2, 0, 0, 1);
-  --t-short: 200ms;
-  --t-med: 400ms;
+    /* Dark neon atmospheric dot-grid + multi-color ambient glows */
+    .bg-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(190, 242, 100, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(34, 211, 238, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 75% 75%, rgba(192, 132, 252, 0.1) 0%, transparent 44%),
+        radial-gradient(circle at 18% 85%, rgba(244, 114, 182, 0.08) 0%, transparent 42%),
+        radial-gradient(rgba(190, 242, 100, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 14px 14px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.85) 70%, rgba(0, 0, 0, 0.55) 100%);
+    }
 
-  --e1: 0 1px 3px rgba(0,0,0,.5);
-  --e2: 0 4px 12px rgba(0,0,0,.55);
-  --e3: 0 8px 24px rgba(0,0,0,.6);
-  --e4: 0 16px 40px rgba(0,0,0,.65);
-  --e5: 0 24px 60px rgba(0,0,0,.7);
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  --container: 1200px;
-  --font: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--on-surface);
-  background: var(--surface);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  position: relative;
-  min-height: 100vh;
-}
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-p { margin: 0; }
+    .font-mono {
+      font-family: var(--font-mono);
+    }
 
-.container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface-glass);
+      border-bottom: 1px solid var(--border);
+    }
 
-.ms {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  display: inline-block;
-  white-space: nowrap;
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  -webkit-font-feature-settings: 'liga';
-  -webkit-font-smoothing: antialiased;
-  user-select: none;
-}
-.ms-fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
 
-/* ---- Ambient background ---- */
-.mesh {
-  position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
-  background: radial-gradient(ellipse at top, #1A1530 0%, var(--surface) 55%);
-}
-.mesh::before,
-.mesh::after,
-.mesh .blob {
-  content: ""; position: absolute; border-radius: 50%;
-  filter: blur(120px); opacity: 0.35;
-  will-change: transform;
-}
-.mesh::before { width: 620px; height: 620px; background: #7C3AED; top: -200px; left: -160px; animation: drift1 26s ease-in-out infinite; }
-.mesh::after { width: 560px; height: 560px; background: #10B981; top: 30%; right: -200px; animation: drift2 32s ease-in-out infinite; }
-.mesh .blob { width: 520px; height: 520px; background: #EC4899; bottom: -180px; left: 30%; animation: drift3 38s ease-in-out infinite; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      font-family: var(--font-display);
+    }
 
-@keyframes drift1 { 50% { transform: translate(80px, 60px) scale(1.15); } }
-@keyframes drift2 { 50% { transform: translate(-90px, 50px) scale(1.1); } }
-@keyframes drift3 { 50% { transform: translate(50px, -80px) scale(1.12); } }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      box-shadow: 0 0 12px rgba(190, 242, 100, 0.15);
+    }
 
-.grain {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-.scroll-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
-  background: transparent;
-}
-.scroll-progress .bar {
-  height: 100%; width: 0%; transform-origin: left;
-  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--tertiary));
-  transition: width 80ms linear;
-}
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
 
-/* ---- Nav ---- */
-.nav-wrap {
-  position: fixed; top: 16px; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: center;
-  padding: 0 16px; pointer-events: none;
-}
-.nav {
-  pointer-events: auto;
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 8px 8px 12px;
-  background: rgba(24, 22, 36, 0.72);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(139, 130, 160, 0.22);
-  border-radius: var(--r-full);
-  box-shadow: var(--e2);
-  transition: background-color var(--t-med) var(--ease-std), box-shadow var(--t-med) var(--ease-std);
-  max-width: 100%;
-}
-.nav.scrolled { background: rgba(24, 22, 36, 0.92); box-shadow: var(--e3); }
-.brand { display: flex; align-items: center; gap: 10px; padding-right: 8px; }
-.brand-mark {
-  width: 34px; height: 34px; flex-shrink: 0;
-  border-radius: var(--r-md); display: grid; place-items: center;
-  transition: transform var(--t-med) var(--ease-emph);
-}
-.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.1); }
-.brand-name {
-  font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
-  background: linear-gradient(120deg, #fff, #C4B5FD);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.nav-links { display: flex; gap: 2px; }
-.nav-links a {
-  padding: 8px 14px; border-radius: var(--r-full);
-  font-size: 0.875rem; font-weight: 500;
-  color: var(--on-surface-variant);
-  transition: background-color var(--t-short) var(--ease-std), color var(--t-short) var(--ease-std);
-}
-.nav-links a:hover { background: rgba(196, 181, 253, 0.14); color: var(--on-surface); }
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
 
-/* ---- Buttons ---- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 10px 22px; min-height: 40px;
-  border-radius: var(--r-full);
-  font-size: 0.875rem; font-weight: 600;
-  border: 1px solid transparent;
-  transition: transform var(--t-short) var(--ease-emph),
-              box-shadow var(--t-med) var(--ease-std),
-              background-color var(--t-short) var(--ease-std),
-              color var(--t-short) var(--ease-std);
-  white-space: nowrap; position: relative; overflow: hidden;
-}
-.btn::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.18), transparent 60%);
-  opacity: 0; transition: opacity var(--t-med) var(--ease-std);
-  z-index: -1;
-}
-.btn:hover::after { opacity: 1; }
-.btn:active { transform: scale(0.96); }
-.btn .ms { font-size: 18px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-.btn-filled {
-  background: linear-gradient(135deg, var(--primary), var(--tertiary));
-  color: var(--on-primary);
-  box-shadow: 0 4px 20px -6px rgba(196, 181, 253, 0.5);
-}
-.btn-filled:hover {
-  box-shadow: 0 8px 32px -8px rgba(196, 181, 253, 0.7);
-  transform: translateY(-1px);
-}
-.btn-tonal {
-  background: var(--secondary-container);
-  color: var(--on-secondary-container);
-}
-.btn-tonal:hover { background: #0B7F5C; box-shadow: 0 6px 20px -8px rgba(110, 231, 183, 0.4); }
-.btn-outlined {
-  background: transparent;
-  border-color: var(--outline);
-  color: var(--on-surface);
-}
-.btn-outlined:hover { background: rgba(196, 181, 253, 0.1); border-color: var(--primary); }
-.btn-paypal {
-  background: linear-gradient(135deg, #0070BA, #003087);
-  color: #fff;
-}
-.btn-paypal:hover {
-  background: linear-gradient(135deg, #0083D1, #003D9E);
-  box-shadow: 0 6px 20px -8px rgba(0, 112, 186, 0.6);
-  transform: translateY(-1px);
-}
-.btn-lg { padding: 14px 28px; min-height: 52px; font-size: 0.9375rem; }
-.btn-lg .ms { font-size: 20px; }
-.btn-sm { padding: 6px 14px; min-height: 34px; font-size: 0.8125rem; }
-.btn-block { width: 100%; }
-.btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
 
-/* ---- Hero ---- */
-.hero {
-  position: relative;
-  padding: 140px 0 80px;
-  min-height: 90vh;
-  display: flex; align-items: center;
-}
-.hero-grid {
-  display: grid; grid-template-columns: 1.2fr 1fr;
-  gap: 48px; align-items: center;
-}
-.hero-copy { max-width: 620px; }
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
 
-.hero-eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 7px 16px 7px 8px;
-  background: rgba(196, 181, 253, 0.1);
-  border: 1px solid rgba(196, 181, 253, 0.28);
-  border-radius: var(--r-full);
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
-  color: var(--on-primary-container);
-  text-transform: uppercase;
-  animation: fadeUp 0.7s var(--ease-emph) both;
-}
-.hero-eyebrow .ping {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--secondary);
-  box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.7);
-  animation: ping 2s ease-out infinite;
-}
-@keyframes ping {
-  0% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.7); }
-  70% { box-shadow: 0 0 0 12px rgba(110, 231, 183, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0); }
-}
+    .btn-primary {
+      background: linear-gradient(135deg, #d9f99d 0%, #bef264 55%, #34d399 100%);
+      color: #061409;
+      box-shadow: 0 8px 24px -6px rgba(190, 242, 100, 0.55);
+    }
 
-.hero-title {
-  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
-  font-weight: 900;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
-  margin: 22px 0 24px;
-}
-.hero-title .line { display: block; overflow: hidden; }
-.hero-title .line span {
-  display: block;
-  animation: heroSlide 0.9s var(--ease-emph) both;
-}
-.hero-title .line:nth-child(1) span { animation-delay: 0.1s; }
-.hero-title .line:nth-child(2) span { animation-delay: 0.22s; }
-@keyframes heroSlide {
-  from { transform: translateY(110%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -4px rgba(190, 242, 100, 0.7);
+      filter: brightness(1.05);
+    }
 
-.grad-1 {
-  background: linear-gradient(120deg, #C4B5FD 0%, #FBCFE8 50%, #6EE7B7 100%);
-  background-size: 200% 200%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: gradShift 6s ease infinite;
-}
-.grad-2 {
-  background: linear-gradient(120deg, #6EE7B7, #C4B5FD, #FBCFE8);
-  background-size: 200% 200%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: gradShift 6s ease infinite;
-  animation-delay: -3s;
-}
-@keyframes gradShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
 
-.hero-sub {
-  font-size: clamp(1rem, 1.6vw, 1.125rem);
-  color: var(--on-surface-variant);
-  line-height: 1.6; max-width: 520px;
-  margin-bottom: 36px;
-  animation: fadeUp 0.8s 0.4s var(--ease-emph) both;
-}
-.hero-actions {
-  display: flex; gap: 12px; flex-wrap: wrap;
-  animation: fadeUp 0.8s 0.5s var(--ease-emph) both;
-}
-.hero-trust {
-  display: flex; flex-wrap: wrap; gap: 20px 28px;
-  margin-top: 40px;
-  animation: fadeUp 0.8s 0.6s var(--ease-emph) both;
-}
-.trust-item {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 0.8125rem; font-weight: 500;
-  color: var(--on-surface-variant);
-}
-.trust-item .ms { font-size: 18px; color: var(--secondary); }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.2);
+    }
 
-.hero-visual {
-  position: relative;
-  height: 520px;
-  display: none;
-  animation: fadeIn 1s 0.4s var(--ease-emph) both;
-}
-@media (min-width: 900px) { .hero-visual { display: block; } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
 
-.float-card {
-  position: absolute;
-  background: linear-gradient(145deg, rgba(28, 24, 38, 0.95), rgba(18, 16, 26, 0.9));
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--r-lg);
-  padding: 16px;
-  box-shadow: var(--e4);
-  backdrop-filter: blur(20px);
-  display: flex; align-items: center; gap: 12px;
-  min-width: 240px;
-  animation: float 6s ease-in-out infinite;
-  will-change: transform;
-}
-.float-card .fc-text { min-width: 0; }
-.float-card .fc-title { font-size: 0.875rem; font-weight: 600; color: var(--on-surface); margin-bottom: 2px; }
-.float-card .fc-meta { font-size: 0.6875rem; color: var(--on-surface-variant); font-weight: 500; }
+    .btn-soft:hover {
+      background: rgba(190, 242, 100, 0.2);
+      transform: translateY(-1px);
+    }
 
-.fc-1 { top: 20px; left: 0; animation-delay: 0s; }
-.fc-1 .fc-icon { background: rgba(167, 139, 250, 0.16); color: #A78BFA; }
-.fc-2 { top: 140px; right: 0; animation-delay: 1.2s; }
-.fc-2 .fc-icon { background: rgba(110, 231, 183, 0.16); color: #6EE7B7; }
-.fc-3 { top: 260px; left: 20px; animation-delay: 2.4s; }
-.fc-3 .fc-icon { background: rgba(251, 207, 232, 0.16); color: #FBCFE8; }
-.fc-4 { top: 380px; right: 30px; animation-delay: 3.6s; }
-.fc-4 .fc-icon { background: rgba(251, 191, 36, 0.16); color: #FBBF24; }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-0.5deg); }
-}
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 48px;
+      position: relative;
+    }
 
-.orb {
-  position: absolute; border-radius: 50%; filter: blur(60px);
-  opacity: 0.5; pointer-events: none;
-}
-.orb-a { width: 300px; height: 300px; background: #7C3AED; top: 20px; left: 20%; animation: drift1 18s ease-in-out infinite; }
-.orb-b { width: 260px; height: 260px; background: #10B981; bottom: 40px; right: 10%; animation: drift2 22s ease-in-out infinite; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
 
-/* ============ ICON CONTAINERS (unified, mobile-safe) ============ */
-.tool-icon,
-.modal-icon,
-.float-card .fc-icon {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  position: relative;
-  border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--card-accent, var(--primary)) 16%, transparent);
-  color: var(--card-accent, var(--primary));
-  transition: border-radius var(--t-med) var(--ease-emph), transform var(--t-med) var(--ease-emph);
-}
-.tool-icon { width: 52px; height: 52px; min-width: 52px; min-height: 52px; }
-.modal-icon { width: 60px; height: 60px; min-width: 60px; min-height: 60px; border-radius: var(--r-lg); }
-.float-card .fc-icon { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      box-shadow: 0 0 18px rgba(190, 242, 100, 0.12);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-hover);
+      margin-bottom: 20px;
+    }
 
-.tool-icon .ms { font-size: 26px; }
-.modal-icon .ms { font-size: 30px; }
-.float-card .fc-icon .ms { font-size: 22px; }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 0 rgba(190, 242, 100, 0.65);
+      animation: pulseRing 2.2s infinite;
+    }
 
-.tool-icon.has-custom-logo,
-.modal-icon.has-custom-logo,
-.float-card .fc-icon.has-custom-logo {
-  background: transparent;
-}
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(190, 242, 100, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(190, 242, 100, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(190, 242, 100, 0); }
+    }
 
-.custom-logo-wrap {
-  display: block;
-  width: 100%;
-  height: 100%;
-  line-height: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  position: relative;
-}
-.custom-logo-wrap > svg,
-.custom-logo-wrap > img {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain;
-  border-radius: inherit;
-  background: transparent;
-}
-.custom-logo-wrap > svg {
-  aspect-ratio: 1 / 1;
-  flex-shrink: 0;
-}
+    .hero-title {
+      font-size: clamp(2.35rem, 4.6vw, 3.7rem);
+      line-height: 1.07;
+      margin: 0 0 20px;
+      color: var(--text);
+    }
 
-.tool-card:hover .tool-icon {
-  border-radius: var(--r-lg);
-  transform: scale(1.06) rotate(-4deg);
-}
+    .hero-title .gradient-text {
+      background: linear-gradient(125deg, #bef264 0%, #22d3ee 45%, #c084fc 80%, #bef264 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 7s ease infinite;
+    }
 
-/* ---- Marquee ---- */
-.marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--outline-variant);
-  border-bottom: 1px solid var(--outline-variant);
-  padding: 22px 0;
-  background: rgba(18, 16, 26, 0.6);
-  position: relative;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.marquee-track {
-  display: flex; gap: 48px;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.marquee-track:hover { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes textShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
 
-.marquee-item {
-  display: inline-flex; align-items: center; gap: 12px;
-  font-size: 1.05rem; font-weight: 600;
-  color: var(--on-surface-variant);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.marquee-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
-.marquee-item:nth-child(4n+2) .dot { background: var(--secondary); }
-.marquee-item:nth-child(4n+3) .dot { background: var(--tertiary); }
-.marquee-item:nth-child(4n+4) .dot { background: #FBBF24; }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin: 0 0 28px;
+      max-width: 58ch;
+    }
 
-/* ---- Sections ---- */
-.section { padding: 96px 0; position: relative; }
-.section-head { margin-bottom: 56px; max-width: 720px; }
-.section-head.center { margin-inline: auto; text-align: center; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px; border-radius: var(--r-full);
-  background: rgba(196, 181, 253, 0.1);
-  border: 1px solid rgba(196, 181, 253, 0.24);
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--primary);
-  margin-bottom: 18px;
-}
-.eyebrow .ms { font-size: 14px; }
-h2.section-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
-  margin-bottom: 16px;
-}
-.section-sub {
-  color: var(--on-surface-variant);
-  font-size: 1.0625rem; line-height: 1.6;
-  max-width: 580px;
-}
-.section-head.center .section-sub { margin-inline: auto; }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
 
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease-emph), transform 0.7s var(--ease-emph); }
-.reveal.in { opacity: 1; transform: none; }
-.reveal-d1 { transition-delay: 0.08s; }
-.reveal-d2 { transition-delay: 0.16s; }
-.reveal-d3 { transition-delay: 0.24s; }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-/* ---- Tools ---- */
-.tools-head {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 24px; flex-wrap: wrap; margin-bottom: 40px;
-}
-.chip-bar { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 14px; min-height: 36px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--outline-variant);
-  background: transparent;
-  color: var(--on-surface-variant);
-  font-size: 0.8125rem; font-weight: 600;
-  transition: all var(--t-short) var(--ease-std);
-}
-.chip:hover { background: rgba(196, 181, 253, 0.08); border-color: var(--outline); }
-.chip.active {
-  background: linear-gradient(135deg, var(--primary), var(--tertiary));
-  color: var(--on-primary);
-  border-color: transparent;
-  box-shadow: 0 6px 20px -6px rgba(196, 181, 253, 0.5);
-}
-.chip .ms { font-size: 16px; }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(14, 23, 19, 0.9);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
 
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 20px;
-}
-.tool-card {
-  grid-column: span 4;
-  background: linear-gradient(145deg, rgba(28, 24, 38, 0.85), rgba(18, 16, 26, 0.7));
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--r-xl);
-  padding: 24px;
-  position: relative;
-  display: flex; flex-direction: column; gap: 16px;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform var(--t-med) var(--ease-emph),
-              border-color var(--t-med) var(--ease-std),
-              box-shadow var(--t-med) var(--ease-std),
-              border-radius var(--t-med) var(--ease-emph);
-  will-change: transform;
-}
-.tool-card::before {
-  content: ""; position: absolute; inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle at var(--hx, 50%) var(--hy, 0%), var(--card-accent, var(--primary)) 0%, transparent 55%);
-  opacity: 0; transition: opacity var(--t-med) var(--ease-std);
-  pointer-events: none;
-}
-.tool-card:hover {
-  transform: translateY(-6px);
-  border-color: transparent;
-  box-shadow: var(--e4), 0 0 0 1px var(--card-accent, var(--primary));
-  border-radius: var(--r-xxl);
-}
-.tool-card:hover::before { opacity: 0.14; }
-.tool-card > * { position: relative; z-index: 1; }
+    /* Interactive Hero Showcase Card */
+    .hero-showcase {
+      background: linear-gradient(160deg, rgba(16, 28, 22, 0.96) 0%, rgba(10, 17, 14, 0.98) 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg), 0 0 28px rgba(190, 242, 100, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
 
-.tool-card.featured { grid-column: span 6; }
-.tool-card.half { grid-column: span 6; }
-.tool-card.soon { cursor: default; }
-.tool-card.soon:hover { transform: translateY(-3px); }
+    .hero-showcase::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(190, 242, 100, 0.1), transparent 50%);
+      pointer-events: none;
+    }
 
-.tool-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.tool-badges { display: flex; gap: 6px; flex-wrap: wrap; }
-.badge {
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em;
-  padding: 4px 10px; border-radius: var(--r-full);
-  text-transform: uppercase;
-}
-.badge-soft { background: rgba(139, 130, 160, 0.18); color: var(--on-surface-variant); }
-.badge-featured { background: color-mix(in srgb, var(--card-accent, var(--primary)) 20%, transparent); color: var(--card-accent, var(--primary)); }
-.badge-soon { background: rgba(251, 191, 36, 0.16); color: #FBBF24; }
-.badge-external { background: rgba(34, 211, 238, 0.16); color: #22D3EE; }
+    .showcase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
 
-.tool-name { font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 4px; }
-.tool-card.featured .tool-name { font-size: 1.5rem; }
-.tool-cat {
-  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--on-surface-variant);
-}
-.tool-desc {
-  font-size: 0.9375rem; line-height: 1.55;
-  color: var(--on-surface-variant);
-  flex: 1;
-}
-.tool-foot { display: flex; gap: 10px; align-items: center; padding-top: 4px; }
-.tool-foot .btn { flex: 1; }
-.tool-dl {
-  width: 44px; height: 44px; flex-shrink: 0;
-  border-radius: var(--r-full);
-  display: grid; place-items: center;
-  background: rgba(139, 130, 160, 0.16);
-  color: var(--on-surface-variant);
-  transition: all var(--t-short) var(--ease-emph);
-}
-.tool-dl:hover {
-  background: var(--card-accent, var(--primary));
-  color: var(--on-primary);
-  transform: scale(1.1) rotate(-6deg);
-}
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
 
-.skeleton-card {
-  grid-column: span 4;
-  height: 220px;
-  border-radius: var(--r-xl);
-  background: linear-gradient(90deg, var(--surface-container) 25%, var(--surface-container-high) 50%, var(--surface-container) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s infinite;
-}
-@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
 
-/* ---- Promise ---- */
-.promise-grid {
-  display: grid; gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-.promise {
-  padding: 28px;
-  border-radius: var(--r-xl);
-  background: linear-gradient(145deg, rgba(28, 24, 38, 0.85), rgba(18, 16, 26, 0.7));
-  border: 1px solid var(--outline-variant);
-  position: relative;
-  overflow: hidden;
-  transition: transform var(--t-med) var(--ease-emph), border-color var(--t-med) var(--ease-std), border-radius var(--t-med) var(--ease-emph);
-}
-.promise:hover {
-  transform: translateY(-6px);
-  border-color: color-mix(in srgb, var(--promise-color, var(--primary)) 60%, transparent);
-  border-radius: var(--r-xxl);
-}
-.promise::after {
-  content: ""; position: absolute; top: -40%; right: -40%;
-  width: 300px; height: 300px; border-radius: 50%;
-  background: radial-gradient(circle, var(--promise-color, var(--primary)) 0%, transparent 60%);
-  opacity: 0.12; pointer-events: none;
-  transition: opacity var(--t-med) var(--ease-std);
-}
-.promise:hover::after { opacity: 0.2; }
-.promise-icon {
-  width: 56px; height: 56px; border-radius: var(--r-lg);
-  display: grid; place-items: center;
-  background: color-mix(in srgb, var(--promise-color, var(--primary)) 18%, transparent);
-  color: var(--promise-color, var(--primary));
-  margin-bottom: 20px;
-  transition: transform var(--t-med) var(--ease-emph), border-radius var(--t-med) var(--ease-emph);
-}
-.promise-icon .ms { font-size: 28px; }
-.promise:hover .promise-icon { transform: scale(1.08) rotate(-6deg); border-radius: var(--r-xl); }
-.promise h3 { font-size: 1.125rem; margin-bottom: 8px; letter-spacing: -0.01em; }
-.promise p { font-size: 0.9375rem; line-height: 1.55; color: var(--on-surface-variant); }
+    .window-dots span:nth-child(1) { background: #fb7185; box-shadow: 0 0 8px rgba(251, 113, 133, 0.6); }
+    .window-dots span:nth-child(2) { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.6); }
+    .window-dots span:nth-child(3) { background: #bef264; box-shadow: 0 0 8px rgba(190, 242, 100, 0.7); }
 
-/* ---- Stats ---- */
-.stats-strip {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  padding: 32px;
-  border-radius: var(--r-xl);
-  background: linear-gradient(145deg, rgba(28, 24, 38, 0.85), rgba(18, 16, 26, 0.6));
-  border: 1px solid var(--outline-variant);
-}
-.stat {
-  text-align: center; padding: 12px 8px;
-  border-right: 1px solid var(--outline-variant);
-  transition: transform var(--t-med) var(--ease-emph);
-}
-.stat:last-child { border-right: none; }
-.stat:hover { transform: scale(1.05); }
-.stat-num {
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  font-weight: 900; letter-spacing: -0.04em; line-height: 1;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  margin-bottom: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.stat-label {
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--on-surface-variant);
-}
+    .offline-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
 
-/* ---- Donate ---- */
-.donate-wrap {
-  padding: 60px 40px;
-  border-radius: var(--r-xxl);
-  background: linear-gradient(145deg, rgba(28, 24, 38, 0.95), rgba(18, 16, 26, 0.8));
-  border: 1px solid var(--outline-variant);
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-}
-.donate-wrap::before {
-  content: ""; position: absolute; inset: -2px;
-  border-radius: inherit;
-  background: conic-gradient(from 0deg, #C4B5FD, #6EE7B7, #FBCFE8, #FBBF24, #C4B5FD);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 2px;
-  animation: rotate 8s linear infinite;
-  opacity: 0.5;
-}
-@keyframes rotate { to { transform: rotate(360deg); } }
-.donate-wrap > * { position: relative; }
+    .showcase-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
 
-.donate-options {
-  display: grid; gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  max-width: 780px; margin: 32px auto 0;
-}
-.donate-opt {
-  padding: 24px 20px;
-  border-radius: var(--r-lg);
-  background: rgba(11, 10, 15, 0.6);
-  border: 1px solid var(--outline-variant);
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  text-align: center;
-  transition: transform var(--t-med) var(--ease-emph), border-color var(--t-med) var(--ease-std), border-radius var(--t-med) var(--ease-emph);
-}
-.donate-opt:hover {
-  transform: translateY(-6px);
-  border-color: color-mix(in srgb, var(--donate-color, var(--primary)) 60%, transparent);
-  border-radius: var(--r-xl);
-}
-.donate-circle {
-  width: 60px; height: 60px; border-radius: var(--r-full);
-  display: grid; place-items: center;
-  font-size: 1.6rem; font-weight: 800;
-  background: color-mix(in srgb, var(--donate-color, var(--primary)) 20%, transparent);
-  color: var(--donate-color, var(--primary));
-  transition: border-radius var(--t-med) var(--ease-emph), transform var(--t-med) var(--ease-emph);
-}
-.donate-opt:hover .donate-circle { border-radius: var(--r-lg); transform: scale(1.08) rotate(-6deg); }
-.donate-opt h4 { font-size: 1rem; }
-.donate-opt p { font-size: 0.8125rem; color: var(--on-surface-variant); }
-.donate-opt .btn { width: 100%; margin-top: 4px; }
-.donate-foot { font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: 28px; opacity: 0.8; }
+    .mini-tool-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 8px;
+      border-radius: 14px;
+      background: rgba(20, 34, 28, 0.75);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: floatGentle 6s ease-in-out infinite;
+    }
 
-/* ---- Footer ---- */
-.footer {
-  border-top: 1px solid var(--outline-variant);
-  padding: 56px 0 32px;
-  background: rgba(11, 10, 15, 0.5);
-  position: relative;
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 40px;
-}
-@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
-.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.footer-brand .brand-mark { width: 40px; height: 40px; }
-.footer-tagline { color: var(--on-surface-variant); font-size: 0.9375rem; line-height: 1.55; max-width: 320px; }
-.footer-col h4 {
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--on-surface-variant);
-  margin-bottom: 16px;
-}
-.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.footer-col a {
-  font-size: 0.9375rem; color: var(--on-surface);
-  transition: color var(--t-short) var(--ease-std);
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.footer-col a:hover { color: var(--primary); }
-.footer-bottom {
-  padding-top: 28px;
-  border-top: 1px solid var(--outline-variant);
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; flex-wrap: wrap;
-  font-size: 0.8125rem; color: var(--on-surface-variant);
-}
-.footer-made { display: inline-flex; align-items: center; gap: 6px; }
-.footer-made .ms { font-size: 16px; color: #FBCFE8; }
+    .mini-tool-tile:nth-child(2n) { animation-delay: -2s; }
+    .mini-tool-tile:nth-child(3n) { animation-delay: -4s; }
 
-/* ---- Modals ---- */
-.modal { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; }
-.modal[hidden] { display: none; }
-.scrim {
-  position: absolute; inset: 0;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  animation: fadeIn 0.25s var(--ease-std) both;
-}
-.modal-card {
-  position: relative;
-  width: min(720px, 100%);
-  max-height: min(90vh, 860px);
-  overflow-y: auto;
-  background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--r-xl);
-  box-shadow: var(--e5);
-  animation: modalIn 0.4s var(--ease-emph) both;
-  scrollbar-width: thin;
-  scrollbar-color: var(--outline) transparent;
-}
-.modal-card::-webkit-scrollbar { width: 8px; }
-.modal-card::-webkit-scrollbar-thumb { background: var(--outline); border-radius: 4px; }
-.modal-card-sm { width: min(540px, 100%); }
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(32px) scale(0.94); }
-  to { opacity: 1; transform: none; }
-}
-.modal-close {
-  position: absolute; top: 14px; right: 14px; z-index: 2;
-  width: 40px; height: 40px; border-radius: var(--r-full);
-  background: rgba(11, 10, 15, 0.7);
-  backdrop-filter: blur(12px);
-  display: grid; place-items: center;
-  color: var(--on-surface);
-  transition: background-color var(--t-short) var(--ease-std), transform var(--t-short) var(--t-emph);
-}
-.modal-close:hover { background: var(--error); color: var(--on-error); transform: rotate(90deg); }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
 
-.modal-shot {
-  aspect-ratio: 16/9;
-  background: linear-gradient(135deg, var(--surface-container-high), var(--surface-container));
-  border-radius: var(--r-xl) var(--r-xl) 0 0;
-  overflow: hidden;
-  display: grid; place-items: center;
-  position: relative;
-}
-.modal-shot img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-tool-tile:hover {
+      background: var(--surface-elevated);
+      border-color: var(--primary);
+      box-shadow: 0 0 22px rgba(190, 242, 100, 0.24);
+      transform: translateY(-4px) scale(1.03);
+      animation-play-state: paused;
+    }
 
-.modal-body { padding: 28px; }
-.modal-head { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
-.modal-head h3 { font-size: 1.4rem; letter-spacing: -0.02em; }
-.modal-meta { font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: 4px; font-weight: 500; }
-.modal-desc { font-size: 0.9375rem; color: var(--on-surface-variant); line-height: 1.6; margin-bottom: 20px; }
-.modal-changelog {
-  background: var(--surface-container-high);
-  border-radius: var(--r-md);
-  padding: 14px 16px;
-  font-size: 0.875rem;
-  color: var(--on-surface-variant);
-  white-space: pre-wrap;
-  margin-bottom: 20px;
-  line-height: 1.55;
-  border-left: 3px solid var(--card-accent, var(--primary));
-}
-.modal-changelog:empty { display: none; }
-.modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.modal-actions .btn { flex: 1; min-width: 160px; }
+    .mini-tool-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--text);
+    }
 
-/* ---- UPI Modal ---- */
-.upi-head { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
-.upi-logo {
-  width: 56px; height: 56px; border-radius: var(--r-lg);
-  display: grid; place-items: center; flex-shrink: 0;
-  background: linear-gradient(135deg, var(--secondary), var(--primary));
-  color: var(--on-primary);
-}
-.upi-logo .ms { font-size: 28px; }
-.upi-head h3 { font-size: 1.25rem; }
-.upi-qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: 20px; }
-.upi-qr-wrap img {
-  width: 220px; height: 220px; border-radius: var(--r-lg);
-  padding: 12px; background: #fff;
-  border: 1px solid var(--outline-variant);
-  object-fit: contain;
-}
-.upi-apps { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.upi-apps span {
-  font-size: 0.6875rem; font-weight: 700; padding: 5px 12px;
-  border-radius: var(--r-full);
-  background: var(--surface-container-high);
-  color: var(--on-surface-variant);
-}
-.upi-id-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 16px; border-radius: var(--r-md);
-  background: var(--surface-container-high);
-  border: 1px dashed var(--outline);
-  margin-bottom: 20px;
-}
-.upi-id { display: flex; flex-direction: column; min-width: 0; }
-.upi-id-label {
-  font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--on-surface-variant);
-}
-.upi-id strong { font-size: 0.9375rem; font-family: 'Roboto Mono', monospace; word-break: break-all; color: var(--secondary); }
-.upi-form-toggle { border-top: 1px solid var(--outline-variant); padding-top: 20px; }
-.upi-form-toggle summary {
-  cursor: pointer; font-size: 0.875rem; font-weight: 600;
-  color: var(--on-surface-variant);
-  list-style: none; display: flex; align-items: center; gap: 8px;
-}
-.upi-form-toggle summary::-webkit-details-marker { display: none; }
-.upi-form-toggle summary::before {
-  content: "expand_more"; font-family: 'Material Symbols Outlined';
-  font-size: 20px;
-  transition: transform var(--t-short) var(--ease-std);
-}
-.upi-form-toggle[open] summary::before { transform: rotate(180deg); }
-.upi-form-hint { font-size: 0.8125rem; color: var(--on-surface-variant); margin: 10px 0 16px; }
-.upi-form { display: flex; flex-direction: column; gap: 14px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.upi-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--on-surface-variant); }
-.upi-form input, .upi-form textarea {
-  padding: 12px 16px; border-radius: var(--r-sm);
-  border: 1px solid var(--outline-variant);
-  background: var(--surface-container-high);
-  color: var(--on-surface);
-  font: inherit; font-size: 0.9375rem;
-  transition: border-color var(--t-short) var(--ease-std), box-shadow var(--t-short) var(--ease-std);
-}
-.upi-form input:focus, .upi-form textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.18);
-}
-.form-status { font-size: 0.8125rem; text-align: center; margin-top: 6px; font-weight: 600; }
-.form-status.ok { color: var(--secondary); }
-.form-status.err { color: var(--error); }
+    .showcase-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
 
-/* ---- Bottom nav ---- */
-.bottom-nav {
-  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
-  background: rgba(18, 16, 26, 0.92);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid var(--outline-variant);
-  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
-}
-.bottom-nav-inner { display: flex; justify-content: space-around; }
-.bnav-item {
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  padding: 6px 16px; border-radius: var(--r-lg);
-  font-size: 0.6875rem; font-weight: 600;
-  color: var(--on-surface-variant);
-  transition: all var(--t-short) var(--ease-std);
-}
-.bnav-item.active { color: var(--primary); background: rgba(196, 181, 253, 0.14); }
-.bnav-item .ms { font-size: 24px; }
+    /* Section Headers */
+    .section {
+      padding: 64px 0;
+    }
 
-/* ---- Responsive ---- */
-@media (max-width: 1024px) {
-  .tool-card { grid-column: span 6; }
-  .tool-card.featured { grid-column: span 12; }
-}
-@media (max-width: 900px) {
-  .hero { padding: 120px 0 60px; min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-  .hero-copy { max-width: 100%; }
-  .section { padding: 72px 0; }
-  .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 0; padding: 20px; }
-  .stat { border-right: none; border-bottom: 1px solid var(--outline-variant); padding: 16px 8px; }
-  .stat:nth-last-child(-n+2) { border-bottom: none; }
-}
-@media (max-width: 720px) {
-  .nav-links { display: none; }
-  .nav { padding: 6px 6px 6px 10px; }
-  .nav .btn-filled { padding: 8px 14px; min-height: 36px; font-size: 0.8125rem; }
-  .bottom-nav { display: block; }
-  body { padding-bottom: 76px; }
-  .tool-card, .tool-card.featured, .tool-card.half { grid-column: span 12; }
-  .section { padding: 56px 0; }
-  .donate-wrap { padding: 40px 22px; border-radius: var(--r-xl); }
-  .form-row { grid-template-columns: 1fr; }
-  .modal-body { padding: 22px 20px 24px; }
-  .modal-actions .btn { flex: 1 1 100%; }
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-  .marquee { padding: 16px 0; }
-  .marquee-item { font-size: 0.9375rem; }
-}
-@media (max-width: 400px) {
-  .hero-title { font-size: 2.2rem; }
-  .brand-name { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  .mesh::before, .mesh::after, .mesh .blob { animation: none; }
-}
-</style>
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 58ch;
+      font-size: 1rem;
+    }
+
+    /* Filter Bar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--text);
+      background: var(--surface-elevated);
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #061409;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(190, 242, 100, 0.45);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-soft);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(190, 242, 100, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    /* Tool Cards Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: linear-gradient(165deg, rgba(16, 26, 21, 0.96) 0%, rgba(11, 18, 15, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+      box-shadow: var(--shadow-sm);
+      animation: cardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-logo-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09110e;
+      border: 1px solid rgba(190, 242, 100, 0.22);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tool-card:hover .tool-logo-wrap {
+      transform: scale(1.06) rotate(-2deg);
+      box-shadow: 0 0 18px rgba(190, 242, 100, 0.22);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      line-height: 1.4;
+    }
+
+    .badge-version {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .badge-html {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .badge-app {
+      background: rgba(192, 132, 252, 0.14);
+      color: #d8b4fe;
+      border-color: rgba(192, 132, 252, 0.36);
+    }
+
+    .badge-beta {
+      background: var(--beta-bg);
+      color: var(--beta-text);
+      border-color: var(--beta-border);
+    }
+
+    .tool-name {
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .tool-tagline {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .tool-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(190, 242, 100, 0.1);
+    }
+
+    .tool-meta-label {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-action-hint {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Updates / Engines Banner */
+    .engine-banner {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(16, 28, 22, 0.96) 0%, rgba(16, 36, 32, 0.94) 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 0 26px rgba(190, 242, 100, 0.08);
+    }
+
+    /* Privacy Promise Strip */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .promise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .promise-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .promise-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* Coming Soon Cards */
+    .coming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .coming-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(14, 23, 19, 0.96) 0%, rgba(18, 28, 25, 0.94) 100%);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .coming-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .coming-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(190, 242, 100, 0.08), rgba(34, 211, 238, 0.08), transparent);
+      animation: fluidSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fluidSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 140%; }
+    }
+
+    .coming-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      margin-bottom: 8px;
+    }
+
+    /* Donation Section */
+    .donate-box {
+      background: linear-gradient(160deg, rgba(15, 25, 20, 0.98) 0%, rgba(10, 17, 14, 0.98) 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .donate-box::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 242, 100, 0.16), rgba(34, 211, 238, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .donate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .donate-card {
+      background: rgba(8, 13, 11, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .donate-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 0 24px rgba(190, 242, 100, 0.14);
+    }
+
+    .upi-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Modal / Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 4, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0d1612;
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 70px -10px rgba(0, 0, 0, 0.9), 0 0 36px rgba(190, 242, 100, 0.15);
+      padding: 28px;
+      position: relative;
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .screenshot-frame {
+      margin: 20px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #070b09;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screenshot-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: #111c17;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 16px 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--surface-elevated);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background: #13221b;
+      color: #f2fbf6;
+      border: 1px solid var(--primary-border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg), 0 0 20px rgba(190, 242, 100, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 380px;
+      animation: modalPop 0.2s ease-out;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: #060908;
+      padding: 40px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.18s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .donate-box {
+        padding: 24px 18px;
+      }
+      .modal-panel {
+        padding: 20px;
+      }
+      .showcase-mini-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <div id="root"></div>
 
-<div class="mesh" aria-hidden="true"><div class="blob"></div></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="scroll-progress" aria-hidden="true"><div class="bar" id="scrollBar"></div></div>
+  <!-- =========================================================================
+       CORE AIRSILO REGISTRY & APPLICATION
+       Architecture Note:
+       - Sections, Tools, and Coming Soon items are registered on window.AirSilo.
+       - To add a new section or tool later, paste a babel script block
+         inside the PLUGGABLE EXTENSIONS ZONE at the bottom of this file.
+       - Use `order` to position any new section anywhere between existing ones:
+           10 = Intro/Hero | 20 = Tools | 25 = Privacy Promise | 30 = Coming Soon | 40 = Donate
+       ========================================================================= -->
+  <script type="text/babel">
+    const { useState, useEffect, useMemo, useCallback, useSyncExternalStore, useId } = React;
 
-<!-- ===== Nav ===== -->
-<div class="nav-wrap">
-  <nav class="nav" id="nav" aria-label="Main">
-    <a href="/" class="brand" aria-label="AirSilo home">
-      <span class="brand-mark">
-        <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#C4B5FD"/>
-              <stop offset="0.5" stop-color="#6EE7B7"/>
-              <stop offset="1" stop-color="#FBCFE8"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
-          <path d="M20 20 Q20 14 26 14 H38 Q44 14 44 20 V46 Q44 52 38 52 H26 Q20 52 20 46 Z" fill="#0B0A0F"/>
-          <rect x="24" y="24" width="16" height="2" rx="1" fill="#6EE7B7"/>
-          <rect x="24" y="32" width="16" height="2" rx="1" fill="#6EE7B7"/>
-          <rect x="24" y="40" width="16" height="2" rx="1" fill="#6EE7B7"/>
-        </svg>
-      </span>
-      <span class="brand-name">AirSilo</span>
-    </a>
-    <div class="nav-links">
-      <a href="#tools">Tools</a>
-      <a href="#promise">Promise</a>
-      <a href="#donate">Support</a>
-    </div>
-    <a href="#tools" class="btn btn-filled btn-sm">
-      <span class="ms ms-fill">apps</span>
-      Browse
-    </a>
-  </nav>
-</div>
+    /* ---------- Extensible Registry (window.AirSilo) ---------- */
+    const createAirSiloRegistry = () => {
+      const state = {
+        sections: [],
+        tools: [],
+        comingSoon: [],
+        version: 0,
+      };
+      const listeners = new Set();
 
-<main>
+      const notify = () => {
+        state.version += 1;
+        listeners.forEach((fn) => fn());
+      };
 
-<!-- ===== Hero ===== -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="hero-eyebrow">
-          <span class="ping"></span>
-          100% offline · Nothing leaves your device
-        </div>
-        <h1 class="hero-title">
-          <span class="line"><span>Utilities,</span></span>
-          <span class="line"><span class="grad-1">unplugged.</span></span>
-        </h1>
-        <p class="hero-sub">
-          A growing collection of tiny, private tools — PixFlux, PaperFlow, CropFlow, QrFlux, CryptSilo, PrismPick and more. Every one runs entirely in your browser.
-        </p>
-        <div class="hero-actions">
-          <a href="#tools" class="btn btn-filled btn-lg">
-            <span class="ms">rocket_launch</span>
-            Explore the toolbox
-          </a>
-          <a href="#promise" class="btn btn-outlined btn-lg">
-            <span class="ms">verified_user</span>
-            Why it's private
-          </a>
-        </div>
-        <div class="hero-trust">
-          <div class="trust-item"><span class="ms ms-fill">check_circle</span> No signup</div>
-          <div class="trust-item"><span class="ms ms-fill">check_circle</span> No ads</div>
-          <div class="trust-item"><span class="ms ms-fill">check_circle</span> No cloud</div>
-          <div class="trust-item"><span class="ms ms-fill">check_circle</span> Forever free</div>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="orb orb-a"></div>
-        <div class="orb orb-b"></div>
-        <div class="float-card fc-1">
-          <div class="fc-icon" data-hero-icon="pixflux"><span class="ms ms-fill">image</span></div>
-          <div class="fc-text">
-            <div class="fc-title">PixFlux</div>
-            <div class="fc-meta">PNG → WebP · 0.3s</div>
-          </div>
-        </div>
-        <div class="float-card fc-2">
-          <div class="fc-icon" data-hero-icon="cryptsilo"><span class="ms ms-fill">key</span></div>
-          <div class="fc-text">
-            <div class="fc-title">CryptSilo</div>
-            <div class="fc-meta">32 chars · 180 bits entropy</div>
-          </div>
-        </div>
-        <div class="float-card fc-3">
-          <div class="fc-icon" data-hero-icon="qrflux"><span class="ms ms-fill">qr_code_2</span></div>
-          <div class="fc-text">
-            <div class="fc-title">QrFlux</div>
-            <div class="fc-meta">Generated offline</div>
-          </div>
-        </div>
-        <div class="float-card fc-4">
-          <div class="fc-icon" data-hero-icon="prismpick"><span class="ms ms-fill">palette</span></div>
-          <div class="fc-text">
-            <div class="fc-title">PrismPick</div>
-            <div class="fc-meta">12 colors extracted</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Marquee ===== -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack"></div>
-</div>
-
-<!-- ===== Tools ===== -->
-<section class="section" id="tools">
-  <div class="container">
-    <div class="tools-head">
-      <div class="section-head reveal" style="margin-bottom:0; max-width:600px">
-        <div class="eyebrow"><span class="ms ms-fill">apps</span> The toolbox</div>
-        <h2 class="section-title">Small tools. <span class="grad-2">Big privacy.</span></h2>
-        <p class="section-sub">Use a tool instantly in your browser, or download the single HTML file and keep it forever — offline.</p>
-      </div>
-      <div class="chip-bar reveal reveal-d1" id="filterChips" role="tablist"></div>
-    </div>
-    <div class="tools-grid" id="toolsGrid" aria-live="polite">
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Promise ===== -->
-<section class="section" id="promise">
-  <div class="container">
-    <div class="section-head center reveal">
-      <div class="eyebrow"><span class="ms ms-fill">favorite</span> Our promise</div>
-      <h2 class="section-title">Built on <span class="grad-1">four simple rules.</span></h2>
-      <p class="section-sub">No dark patterns. No hidden costs. No fine print. Just tools that do exactly what they say.</p>
-    </div>
-    <div class="promise-grid">
-      <div class="promise reveal" style="--promise-color: #C4B5FD">
-        <div class="promise-icon"><span class="ms ms-fill">shield</span></div>
-        <h3>Nothing leaves your device</h3>
-        <p>Every byte of processing happens in your browser. Your files never touch a server — because there isn't one.</p>
-      </div>
-      <div class="promise reveal reveal-d1" style="--promise-color: #6EE7B7">
-        <div class="promise-icon"><span class="ms ms-fill">download</span></div>
-        <h3>Yours to keep</h3>
-        <p>Each tool is a single HTML file. Download it, open it any time, offline — no install, no signup, no expiration.</p>
-      </div>
-      <div class="promise reveal reveal-d2" style="--promise-color: #FBCFE8">
-        <div class="promise-icon"><span class="ms ms-fill">visibility_off</span></div>
-        <h3>Zero tracking</h3>
-        <p>No analytics, no cookies, no fingerprinting, no "anonymous usage data". We don't want to know you were here.</p>
-      </div>
-      <div class="promise reveal reveal-d3" style="--promise-color: #FBBF24">
-        <div class="promise-icon"><span class="ms ms-fill">bolt</span></div>
-        <h3>Fast by default</h3>
-        <p>No uploads to wait on, no queues, no rate limits. Most tasks finish before you finish clicking.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Stats ===== -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="stats-strip reveal">
-      <div class="stat"><div class="stat-num" data-count="9">0</div><div class="stat-label">Tools live</div></div>
-      <div class="stat"><div class="stat-num" data-count="0">0</div><div class="stat-label">Uploads</div></div>
-      <div class="stat"><div class="stat-num" data-count="0">0</div><div class="stat-label">Trackers</div></div>
-      <div class="stat"><div class="stat-num" data-count="100">0</div><div class="stat-label">% local</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Donate ===== -->
-<section class="section" id="donate" style="padding-top:0">
-  <div class="container">
-    <div class="donate-wrap reveal">
-      <div class="eyebrow" style="margin-inline:auto"><span class="ms ms-fill">volunteer_activism</span> Support</div>
-      <h2 class="section-title" style="margin-bottom:12px" data-bind="donation.heading">Keep it free. Keep it ad-free.</h2>
-      <p class="section-sub" style="margin-inline:auto; max-width:560px" data-bind="donation.subheading">
-        AirSilo will always be free, private, and ad-free. If a tool saved you time today, a small tip keeps the lights on.
-      </p>
-      <div class="donate-options" id="donateOptions"></div>
-      <p class="donate-foot">Every contribution is optional. No feature is ever locked behind a paywall.</p>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ===== Footer ===== -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <span class="brand-mark">
-            <svg viewBox="0 0 64 64" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="footGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#C4B5FD"/>
-                  <stop offset="0.5" stop-color="#6EE7B7"/>
-                  <stop offset="1" stop-color="#FBCFE8"/>
-                </linearGradient>
-              </defs>
-              <rect width="64" height="64" rx="16" fill="url(#footGrad)"/>
-              <path d="M20 20 Q20 14 26 14 H38 Q44 14 44 20 V46 Q44 52 38 52 H26 Q20 52 20 46 Z" fill="#0B0A0F"/>
-              <rect x="24" y="24" width="16" height="2" rx="1" fill="#6EE7B7"/>
-              <rect x="24" y="32" width="16" height="2" rx="1" fill="#6EE7B7"/>
-              <rect x="24" y="40" width="16" height="2" rx="1" fill="#6EE7B7"/>
-            </svg>
-          </span>
-          <span class="brand-name" style="font-size:1.2rem">AirSilo</span>
-        </div>
-        <p class="footer-tagline">A quiet little toolbox that respects your privacy, your files, and your time.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="#tools"><span class="ms" style="font-size:16px">apps</span> All tools</a></li>
-          <li><a href="#promise"><span class="ms" style="font-size:16px">verified_user</span> Our promise</a></li>
-          <li><a href="#donate"><span class="ms" style="font-size:16px">favorite</span> Support</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul id="connectLinks"></ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> AirSilo. Built with care, kept private.</span>
-      <span class="footer-made">Made <span class="ms ms-fill">favorite</span> for people who read the fine print</span>
-    </div>
-  </div>
-</footer>
-
-<!-- ===== Bottom nav ===== -->
-<nav class="bottom-nav" aria-label="Mobile navigation">
-  <div class="bottom-nav-inner">
-    <a class="bnav-item active" href="#tools"><span class="ms ms-fill">apps</span>Tools</a>
-    <a class="bnav-item" href="#promise"><span class="ms">verified_user</span>Promise</a>
-    <a class="bnav-item" href="#donate"><span class="ms">favorite</span>Support</a>
-  </div>
-</nav>
-
-<!-- ===== Tool Modal ===== -->
-<div class="modal" id="toolModal" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle" hidden>
-  <div class="scrim" data-close></div>
-  <div class="modal-card">
-    <button class="modal-close" data-close aria-label="Close"><span class="ms">close</span></button>
-    <div class="modal-shot"><img id="toolModalShot" src="" alt="" /></div>
-    <div class="modal-body">
-      <div class="modal-head">
-        <div class="modal-icon" id="toolModalIcon"></div>
-        <div>
-          <h3 id="toolModalTitle">—</h3>
-          <p class="modal-meta" id="toolModalMeta">—</p>
-        </div>
-      </div>
-      <p class="modal-desc" id="toolModalDesc">—</p>
-      <div class="modal-changelog" id="toolModalChangelog"></div>
-      <div class="modal-actions">
-        <a id="toolModalOpen" class="btn btn-filled" href="#" target="_blank" rel="noopener">
-          <span class="ms">open_in_new</span> Open in browser
-        </a>
-        <a id="toolModalDownload" class="btn btn-tonal" href="#" download>
-          <span class="ms">download</span> Download HTML
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== UPI Modal ===== -->
-<div class="modal" id="upiModal" role="dialog" aria-modal="true" aria-labelledby="upiModalTitle" hidden>
-  <div class="scrim" data-close></div>
-  <div class="modal-card modal-card-sm">
-    <button class="modal-close" data-close aria-label="Close"><span class="ms">close</span></button>
-    <div class="modal-body">
-      <div class="upi-head">
-        <div class="upi-logo"><span class="ms ms-fill">qr_code_2</span></div>
-        <div>
-          <h3 id="upiModalTitle">Support via UPI</h3>
-          <p class="modal-meta">Scan the QR or use the UPI ID below</p>
-        </div>
-      </div>
-      <div class="upi-qr-wrap">
-        <img id="upiQrImg" src="" alt="UPI QR code" />
-        <div class="upi-apps" id="upiApps"></div>
-      </div>
-      <div class="upi-id-row">
-        <div class="upi-id">
-          <span class="upi-id-label">UPI ID</span>
-          <strong id="upiIdText">airsilo@upi</strong>
-        </div>
-        <button class="btn btn-outlined btn-sm" id="upiCopyBtn" type="button">
-          <span class="ms" style="font-size:16px">content_copy</span> Copy
-        </button>
-      </div>
-      <details class="upi-form-toggle">
-        <summary>Donated? Let me know (optional)</summary>
-        <p class="upi-form-hint">100% optional. Only if you'd like a thank-you.</p>
-        <form class="upi-form" id="upiForm" novalidate>
-          <div class="form-row">
-            <label><span>Name</span><input type="text" name="name" autocomplete="name" placeholder="Your name" /></label>
-            <label><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" /></label>
-          </div>
-          <div class="form-row">
-            <label><span>UTR / Reference no.</span><input type="text" name="utr" placeholder="e.g. 123456789012" /></label>
-            <label><span>Amount (₹)</span><input type="text" name="amount" inputmode="numeric" placeholder="Optional" /></label>
-          </div>
-          <label><span>Message</span><textarea name="message" rows="2" placeholder="Say hi! (optional)"></textarea></label>
-          <button class="btn btn-filled btn-block" type="submit" id="upiSubmitBtn">Send thanks</button>
-          <p class="form-status" id="upiFormStatus" role="status"></p>
-        </form>
-      </details>
-    </div>
-  </div>
-</div>
-
-<script>
-/* ============================================================
-   AirSilo v3 — app (external tools supported, clean renderIcon)
-   ============================================================ */
-(() => {
-  'use strict';
-  const $  = (s, r=document) => r.querySelector(s);
-  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-  const ICON_MAP = {
-    'pixflux': 'image',
-    'cropflow': 'photo_size_select_large',
-    'paperflow': 'description',
-    'qrflux': 'qr_code_2',
-    'cryptsilo': 'key',
-    'prismpick': 'palette',
-    'vidflux': 'movie',
-    'waveflux': 'music_note',
-    'pdfflow': 'picture_as_pdf',
-  };
-
-  const ACCENTS = {
-    'pixflux': '#A78BFA',
-    'cropflow': '#6EE7B7',
-    'paperflow': '#FBCFE8',
-    'qrflux': '#FBBF24',
-    'cryptsilo': '#60A5FA',
-    'prismpick': '#F472B6',
-    'vidflux': '#22D3EE',
-    'waveflux': '#A3E635',
-    'pdfflow': '#FB923C',
-  };
-
-  const fallbackIcon = (toolId) =>
-    `<span class="ms ms-fill">${ICON_MAP[toolId] || 'apps'}</span>`;
-
-  const renderIcon = (tool) => {
-    const raw = tool.logo;
-    const logo = typeof raw === 'string' ? raw.trim() : '';
-
-    if (logo.startsWith('<svg') || logo.startsWith('<?xml')) {
-      let svg = logo
-        .replace(/\\n/g, ' ')
-        .replace(/\\r/g, ' ')
-        .replace(/\\t/g, ' ')
-        .replace(/\\"/g, '"')
-        .replace(/\\'/g, "'")
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!/\sxmlns=/.test(svg)) svg = svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
-      if (!/viewBox=/i.test(svg)) svg = svg.replace(/<svg/i, '<svg viewBox="0 0 512 512"');
-      svg = svg.replace(/<svg([^>]*?)\swidth="[^"]*"/i, '<svg$1');
-      svg = svg.replace(/<svg([^>]*?)\sheight="[^"]*"/i, '<svg$1');
-      if (!svg.includes('</svg>')) svg += '</svg>';
-
-      if (!/<(path|rect|circle|ellipse|polygon|polyline|line|text|g|image)\b/i.test(svg)) {
-        return fallbackIcon(tool.id);
-      }
-      return `<span class="custom-logo-wrap">${svg}</span>`;
-    }
-
-    if (/^(https?:\/\/|data:image\/)/i.test(logo)) {
-      const fb = esc(ICON_MAP[tool.id] || 'apps');
-      return `<span class="custom-logo-wrap" data-fallback="${fb}"><img src="${esc(logo)}" alt="" data-logo-img /></span>`;
-    }
-
-    return fallbackIcon(tool.id);
-  };
-
-  const attachLogoFallbacks = (root) => {
-    (root || document).querySelectorAll('.custom-logo-wrap img[data-logo-img]').forEach(img => {
-      if (img.dataset.fallbackBound) return;
-      img.dataset.fallbackBound = '1';
-      img.addEventListener('error', () => {
-        const wrap = img.closest('.custom-logo-wrap');
-        const fb = wrap?.dataset.fallback || 'apps';
-        if (wrap) wrap.innerHTML = `<span class="ms ms-fill">${fb}</span>`;
-      }, { once: true });
-    });
-  };
-
-  const FALLBACK_SETTINGS = {
-    site_name: 'AirSilo',
-    title: 'AirSilo — Utilities, unplugged.',
-    tagline: 'Private tools. Zero uploads.',
-    hero: {
-      title_line1: 'Utilities,',
-      title_line2: 'unplugged.',
-      subtitle: 'A growing collection of tiny, private tools — PixFlux, PaperFlow, CropFlow, QrFlux, CryptSilo, PrismPick and more.'
-    },
-    donation: {
-      heading: 'Keep it free. Keep it ad-free.',
-      subheading: 'AirSilo will always be free, private, and ad-free. If a tool saved you time today, a small tip keeps the lights on.',
-      paypal_url: 'https://paypal.me/airsilo',
-      kofi_url: 'https://ko-fi.com/airsilo',
-      form_endpoint: '',
-      upi: {
-        enabled: true,
-        upi_id: 'airsilo@upi',
-        qr_image: '',
-        apps: ['PhonePe','Paytm','GPay','BHIM','Amazon Pay']
-      }
-    },
-    connect_links: [
-      { label: 'GitHub',  url: 'https://github.com/airsilo', icon: 'code' },
-      { label: 'Contact', url: 'mailto:hello@airsilo.com',    icon: 'mail' }
-    ],
-    contact_email: 'hello@airsilo.com',
-    github_url: 'https://github.com/airsilo'
-  };
-
-  const FALLBACK_TOOLS = [
-    { id:'pixflux', name:'PixFlux', description:'Convert PNG, JPEG, and WebP files locally.', icon:'pixflux', category:'Images', version:'1.0.0', size:'~120 KB', status:'available', featured:true, download_url:'/tools/pixflux.html', external:false, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'cropflow', name:'CropFlow', description:'Resize, crop, and compress images with pixel precision.', icon:'cropflow', category:'Images', version:'1.0.0', size:'~110 KB', status:'available', download_url:'/tools/cropflow.html', external:false, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'paperflow', name:'PaperFlow', description:'Merge, split, rotate, and convert PDFs.', icon:'paperflow', category:'Documents', version:'1.0.0', size:'~180 KB', status:'available', download_url:'/tools/paperflow.html', external:false, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'qrflux', name:'QrFlux', description:'Generate styled QR codes and scan them offline.', icon:'qrflux', category:'Utilities', version:'1.0.0', size:'~90 KB', status:'available', download_url:'/tools/qrflux.html', external:false, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'cryptsilo', name:'CryptSilo', description:'Generate hashes and strong random passwords.', icon:'cryptsilo', category:'Security', version:'1.0.0', size:'~70 KB', status:'available', featured:true, download_url:'/tools/cryptsilo.html', external:false, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'prismpick', name:'PrismPick', description:'Pick colors from any image, extract palettes.', icon:'prismpick', category:'Design', version:'1.0.0', size:'~85 KB', status:'available', download_url:'/tools/prismpick.html', external:false, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'vidflux', name:'VidFlux', description:'Convert between common video formats right in your browser.', icon:'vidflux', category:'Media', version:'1.0.0', status:'available', download_url:'https://airsilo.pages.dev/vidflux', external:true, screenshot:'', logo:'', changelog:'Initial release.' },
-    { id:'waveflux', name:'WaveFlux', description:'MP3, WAV, OGG, and more — convert audio locally.', icon:'waveflux', category:'Media', status:'coming-soon', download_url:'', external:false, logo:'' },
-    { id:'pdfflow', name:'PdfFlow', description:'Advanced PDF editing, form filling, and OCR.', icon:'pdfflow', category:'Documents', status:'coming-soon', download_url:'', external:false, logo:'' }
-  ];
-
-  const PLACEHOLDER_SHOT = "data:image/svg+xml," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#181624"/><stop offset="1" stop-color="#221F30"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="320" cy="160" r="48" fill="#C4B5FD" opacity="0.18"/><circle cx="320" cy="160" r="32" fill="#C4B5FD" opacity="0.28"/><text x="320" y="250" text-anchor="middle" font-family="Roboto,system-ui" font-size="15" fill="#C8BFD8" font-weight="500">Screenshot coming soon</text></svg>`
-  );
-  const PLACEHOLDER_QR = "data:image/svg+xml," + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><g fill="#0B0A0F"><rect x="20" y="20" width="50" height="50"/><rect x="130" y="20" width="50" height="50"/><rect x="20" y="130" width="50" height="50"/></g><g fill="#fff"><rect x="30" y="30" width="30" height="30"/><rect x="140" y="30" width="30" height="30"/><rect x="30" y="140" width="30" height="30"/></g><text x="100" y="195" text-anchor="middle" font-family="Roboto" font-size="9" fill="#8B82A0">DEMO QR — replace in CMS</text></svg>`
-  );
-
-  let TOOLS = [];
-  let SETTINGS = {};
-  let activeFilter = 'All';
-
-  document.addEventListener('DOMContentLoaded', init);
-
-  async function init() {
-    wireChrome();
-    wireReveal();
-    wireCursorGlow();
-    await loadContent();
-    bindSettings();
-    renderMarquee();
-    renderFilters();
-    renderTools();
-    renderDonate();
-    renderConnectLinks();
-    wireUpiForm();
-    animateCounters();
-    hydrateHeroIcons();
-  }
-
-  async function loadContent() {
-    try {
-      const [toolsRes, settingsRes] = await Promise.all([
-        fetch('/content/tools.json', { cache: 'no-cache' }),
-        fetch('/content/settings.json', { cache: 'no-cache' })
-      ]);
-      if (toolsRes.ok && settingsRes.ok) {
-        const toolsJson = await toolsRes.json();
-        SETTINGS = await settingsRes.json();
-        TOOLS = toolsJson.tools || FALLBACK_TOOLS;
-        return;
-      }
-    } catch (_) {}
-    SETTINGS = FALLBACK_SETTINGS;
-    TOOLS = FALLBACK_TOOLS;
-  }
-
-  function wireChrome() {
-    const nav = $('#nav');
-    const bar = $('#scrollBar');
-    const onScroll = () => {
-      const y = window.scrollY;
-      nav?.classList.toggle('scrolled', y > 8);
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (bar) bar.style.width = `${Math.min(100, (y / h) * 100)}%`;
+      return {
+        subscribe(fn) {
+          listeners.add(fn);
+          return () => listeners.delete(fn);
+        },
+        getVersion() {
+          return state.version;
+        },
+        registerSection(section) {
+          const idx = state.sections.findIndex((s) => s.id === section.id);
+          const entry = { order: 50, ...section };
+          if (idx >= 0) state.sections[idx] = entry;
+          else state.sections.push(entry);
+          notify();
+        },
+        getSections() {
+          return [...state.sections].sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
+        },
+        registerTool(tool) {
+          const idx = state.tools.findIndex((t) => t.id === tool.id);
+          if (idx >= 0) state.tools[idx] = { ...state.tools[idx], ...tool };
+          else state.tools.push(tool);
+          notify();
+        },
+        updateTool(id, patch) {
+          const idx = state.tools.findIndex((t) => t.id === id);
+          if (idx >= 0) {
+            state.tools[idx] = { ...state.tools[idx], ...patch };
+            notify();
+          }
+        },
+        getTools() {
+          return [...state.tools];
+        },
+        registerComingSoon(item) {
+          const idx = state.comingSoon.findIndex((c) => c.id === item.id);
+          if (idx >= 0) state.comingSoon[idx] = { ...state.comingSoon[idx], ...item };
+          else state.comingSoon.push(item);
+          notify();
+        },
+        getComingSoon() {
+          return [...state.comingSoon];
+        },
+      };
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    $('#year').textContent = new Date().getFullYear();
 
-    $$('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', (e) => {
-        const id = a.getAttribute('href');
-        if (id === '#') return;
-        const target = document.querySelector(id);
-        if (target) {
-          e.preventDefault();
-          const top = target.getBoundingClientRect().top + window.scrollY - 90;
-          window.scrollTo({ top, behavior: 'smooth' });
+    window.AirSilo = window.AirSilo || createAirSiloRegistry();
+
+    /* ---------- Force-Download Helper (prevents browser opening .html in a new tab) ---------- */
+    async function forceDownloadFile(url, filename, onToast, fallbackUrl) {
+      const fetchAsBlob = async (targetUrl) => {
+        const response = await fetch(targetUrl, { mode: 'cors' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
-      });
-    });
+        return response.arrayBuffer();
+      };
 
-    const sections = ['tools', 'promise', 'donate'];
-    const bnavItems = $$('.bnav-item');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          bnavItems.forEach(i => i.classList.toggle('active', i.getAttribute('href') === '#' + e.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    sections.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
-  }
-
-  function wireReveal() {
-    const els = $$('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    els.forEach(el => io.observe(el));
-  }
-
-  function wireCursorGlow() {
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-    document.addEventListener('pointermove', (e) => {
-      const btn = e.target.closest('.btn');
-      if (btn) {
-        const r = btn.getBoundingClientRect();
-        btn.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-        btn.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-      }
-      const card = e.target.closest('.tool-card');
-      if (card) {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--hx', `${((e.clientX - r.left) / r.width) * 100}%`);
-        card.style.setProperty('--hy', `${((e.clientY - r.top) / r.height) * 100}%`);
-      }
-    }, { passive: true });
-  }
-
-  function bindSettings() {
-    const set = (sel, val) => { const el = $(sel); if (el && val) el.textContent = val; };
-    set('[data-bind="donation.heading"]', SETTINGS.donation?.heading);
-    set('[data-bind="donation.subheading"]', SETTINGS.donation?.subheading);
-    if (SETTINGS.title) document.title = SETTINGS.title;
-    if (SETTINGS.hero?.title_line1) {
-      const lines = $$('.hero-title .line span');
-      if (lines[0]) lines[0].textContent = SETTINGS.hero.title_line1;
-      if (lines[1]) lines[1].textContent = SETTINGS.hero.title_line2;
-    }
-    if (SETTINGS.hero?.subtitle) {
-      const sub = $('.hero-sub');
-      if (sub) sub.textContent = SETTINGS.hero.subtitle;
-    }
-  }
-
-  function renderMarquee() {
-    const track = $('#marqueeTrack');
-    const items = ['No uploads','Zero tracking','Fully offline','No accounts','No ads','No cookies','No servers','Open HTML files','Works forever','Runs locally','Private by design','Yours to keep'];
-    const html = items.map(t => `<span class="marquee-item"><span class="dot"></span>${esc(t)}</span>`).join('');
-    track.innerHTML = html + html;
-  }
-
-  function renderConnectLinks() {
-    const list = $('#connectLinks');
-    const links = SETTINGS.connect_links || FALLBACK_SETTINGS.connect_links;
-    list.innerHTML = links.map(l => `
-      <li>
-        <a href="${esc(l.url)}" ${/^https?:/i.test(l.url) ? 'target="_blank" rel="noopener"' : ''}>
-          <span class="ms" style="font-size:16px">${esc(l.icon || 'link')}</span>
-          ${esc(l.label)}
-        </a>
-      </li>
-    `).join('');
-  }
-
-  function renderFilters() {
-    const cats = ['All', ...new Set(TOOLS.map(t => t.category).filter(Boolean))];
-    const wrap = $('#filterChips');
-    wrap.innerHTML = cats.map(c => {
-      const isActive = c === 'All';
-      return `<button class="chip${isActive ? ' active' : ''}" data-cat="${esc(c)}" role="tab">
-        <span class="ms${isActive ? ' ms-fill' : ''}">${isActive ? 'auto_awesome' : 'label'}</span>${esc(c)}
-      </button>`;
-    }).join('');
-    wrap.addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip');
-      if (!btn) return;
-      activeFilter = btn.dataset.cat;
-      $$('.chip', wrap).forEach(c => {
-        const on = c === btn;
-        c.classList.toggle('active', on);
-        const iconEl = c.querySelector('.ms');
-        if (iconEl) { iconEl.textContent = on ? 'auto_awesome' : 'label'; iconEl.classList.toggle('ms-fill', on); }
-      });
-      renderTools();
-    });
-  }
-
-  function renderTools() {
-    const grid = $('#toolsGrid');
-    const list = TOOLS.filter(t => activeFilter === 'All' || t.category === activeFilter);
-    if (!list.length) {
-      grid.innerHTML = `<p style="color:var(--on-surface-variant); grid-column:1/-1">No tools in this category yet.</p>`;
-      return;
-    }
-
-    grid.innerHTML = list.map((t, i) => {
-      const soon = t.status === 'coming-soon';
-      const isExternal = !!t.external;
-      const accent = t.accent || ACCENTS[t.id] || '#C4B5FD';
-      const meta = [t.version ? `v${t.version}` : '', t.size].filter(Boolean).join(' · ');
-      let sizeClass = 'half';
-      if (t.featured) sizeClass = 'featured';
-      const delay = `${(i % 6) * 60}ms`;
-      const hasDownload = !soon && t.download_url && !isExternal;
-      const hasCustomLogo = !!t.logo;
-      return `
-        <article class="tool-card ${sizeClass}${soon ? ' soon' : ''}" style="--card-accent:${accent}; animation-delay:${delay}" data-id="${esc(t.id)}" ${soon ? '' : 'tabindex="0" role="button" aria-label="' + (isExternal ? 'Visit ' : 'Open ') + esc(t.name) + '"'}>
-          <div class="tool-top">
-            <div class="tool-icon${hasCustomLogo ? ' has-custom-logo' : ''}">${renderIcon(t)}</div>
-            <div class="tool-badges">
-              ${t.featured && !soon ? `<span class="badge badge-featured">Featured</span>` : ''}
-              ${soon ? `<span class="badge badge-soon">Soon</span>` : `<span class="badge badge-soft">${esc(meta || 'v1.0.0')}</span>`}
-              ${isExternal && !soon ? `<span class="badge badge-external">External</span>` : ''}
-            </div>
-          </div>
-          <div>
-            <h3 class="tool-name">${esc(t.name)}</h3>
-            <div class="tool-cat">${esc(t.category || '')}</div>
-          </div>
-          <p class="tool-desc">${esc(t.description || '')}</p>
-          <div class="tool-foot">
-            ${soon
-              ? `<button class="btn btn-outlined" disabled><span class="ms">notifications</span> Notify me</button>`
-              : (isExternal
-                  ? `<a class="btn btn-filled" href="${esc(t.download_url || '#')}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span class="ms">open_in_new</span> Visit ${esc(t.name)}</a>`
-                  : `<button class="btn btn-outlined" data-action="details"><span class="ms">info</span> Details</button>
-                     ${hasDownload ? `<a class="tool-dl" data-action="download" href="${esc(t.download_url)}" download title="Download HTML" aria-label="Download" onclick="event.stopPropagation()"><span class="ms">download</span></a>` : ''}`)}
-          </div>
-        </article>`;
-    }).join('');
-
-    attachLogoFallbacks(grid);
-
-    grid.querySelectorAll('.tool-card').forEach((c, i) => {
-      c.style.opacity = '0';
-      c.style.transform = 'translateY(20px)';
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          c.style.transition = 'opacity 0.6s var(--ease-emph), transform 0.6s var(--ease-emph)';
-          c.style.opacity = '1';
-          c.style.transform = 'translateY(0)';
-        }, i * 40);
-      });
-    });
-
-    grid.querySelectorAll('.tool-card').forEach(card => {
-      const tool = TOOLS.find(t => t.id === card.dataset.id);
-      if (!tool || tool.status === 'coming-soon') return;
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('[data-action="download"]')) return;
-        if (e.target.closest('a[target="_blank"]')) return;
-        e.preventDefault();
-        if (tool.external && tool.download_url) {
-          window.open(tool.download_url, '_blank', 'noopener');
-        } else {
-          openToolModal(tool);
-        }
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (tool.external && tool.download_url) {
-            window.open(tool.download_url, '_blank', 'noopener');
+      try {
+        if (onToast) onToast(`Preparing ${filename} for download...`);
+        let buffer;
+        try {
+          buffer = await fetchAsBlob(url);
+        } catch (localErr) {
+          if (fallbackUrl) {
+            buffer = await fetchAsBlob(fallbackUrl);
           } else {
-            openToolModal(tool);
+            throw localErr;
           }
         }
-      });
-    });
-  }
-
-  function openToolModal(tool) {
-    const modal = $('#toolModal');
-    const accent = tool.accent || ACCENTS[tool.id] || '#C4B5FD';
-    modal.querySelector('.modal-card').style.setProperty('--card-accent', accent);
-
-    $('#toolModalTitle').textContent = tool.name;
-    $('#toolModalDesc').textContent = tool.description || '';
-
-    const iconEl = $('#toolModalIcon');
-    iconEl.innerHTML = renderIcon(tool);
-    iconEl.classList.toggle('has-custom-logo', !!tool.logo);
-
-    $('#toolModalMeta').textContent = [tool.category, tool.version ? `v${tool.version}` : null, tool.size].filter(Boolean).join(' · ');
-
-    const shot = $('#toolModalShot');
-    shot.src = tool.screenshot || PLACEHOLDER_SHOT;
-    shot.alt = `${tool.name} preview`;
-    shot.onerror = () => { shot.src = PLACEHOLDER_SHOT; };
-
-    $('#toolModalChangelog').textContent = tool.changelog ? `What's new\n${tool.changelog}` : '';
-
-    const openLink = $('#toolModalOpen');
-    const dlLink = $('#toolModalDownload');
-    if (tool.download_url) {
-      openLink.href = tool.download_url;
-      openLink.style.display = '';
-      dlLink.href = tool.download_url;
-      dlLink.setAttribute('download', (tool.id || 'tool') + '.html');
-      dlLink.style.display = '';
-    } else {
-      openLink.style.display = 'none';
-      dlLink.style.display = 'none';
+        const blob = new Blob([buffer], { type: 'application/octet-stream' });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        if (onToast) onToast(`Downloaded ${filename} — open it offline anytime.`);
+      } catch (err) {
+        const fallback = document.createElement('a');
+        fallback.href = fallbackUrl || url;
+        fallback.download = filename;
+        fallback.rel = 'noopener noreferrer';
+        document.body.appendChild(fallback);
+        fallback.click();
+        document.body.removeChild(fallback);
+        if (onToast) {
+          onToast(`Download triggered for ${filename}.`);
+        }
+      }
     }
 
-    attachLogoFallbacks(modal);
-    openModal(modal);
-  }
+    /* ---------- Minimal Modern One-Shape Colourful SVG Icons (Apple / Google / Adobe style) ---------- */
+    const ToolLogo = ({ id, size = 30 }) => {
+      const uid = useId().replace(/:/g, '');
+      const gid = `as-icon-${id}-${uid}`;
 
-  function renderDonate() {
-    const wrap = $('#donateOptions');
-    const d = SETTINGS.donation || {};
-    const opts = [];
-
-    if (d.paypal_url) opts.push({
-      title: 'PayPal', desc: 'One-time tip via card or balance', icon: 'P',
-      color: '#60A5FA', href: d.paypal_url, cls: 'btn-paypal',
-      label: 'Donate via PayPal', target: '_blank'
-    });
-    if (d.kofi_url) opts.push({
-      title: 'Ko-fi', desc: 'Recurring or one-time', icon: '❤',
-      color: '#FBCFE8', href: d.kofi_url, cls: 'btn-outlined',
-      label: 'Support on Ko-fi', target: '_blank'
-    });
-    if (d.upi?.enabled) opts.push({
-      title: 'UPI (India)', desc: 'Scan & pay with any UPI app', icon: '₹',
-      color: '#6EE7B7', action: 'upi', cls: 'btn-filled', label: 'Pay with UPI'
-    });
-
-    wrap.innerHTML = opts.map(o => `
-      <div class="donate-opt" style="--donate-color:${o.color}">
-        <div class="donate-circle">${o.icon}</div>
-        <h4>${esc(o.title)}</h4>
-        <p>${esc(o.desc)}</p>
-        ${o.action === 'upi'
-          ? `<button class="btn ${o.cls}" data-action="upi">${esc(o.label)}</button>`
-          : `<a class="btn ${o.cls}" href="${esc(o.href)}" target="${o.target}" rel="noopener">${esc(o.label)}</a>`}
-      </div>`).join('');
-
-    wrap.addEventListener('click', (e) => {
-      if (e.target.closest('[data-action="upi"]')) openUpiModal();
-    });
-  }
-
-  function openUpiModal() {
-    const upi = SETTINGS.donation?.upi || {};
-    const img = $('#upiQrImg');
-    img.src = upi.qr_image || PLACEHOLDER_QR;
-    img.onerror = () => { img.src = PLACEHOLDER_QR; };
-    $('#upiIdText').textContent = upi.upi_id || '—';
-    const apps = upi.apps || ['PhonePe','Paytm','GPay','BHIM'];
-    $('#upiApps').innerHTML = apps.map(a => `<span>${esc(a)}</span>`).join('');
-
-    $('#upiCopyBtn').onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(upi.upi_id || '');
-        const btn = $('#upiCopyBtn');
-        btn.innerHTML = '<span class="ms" style="font-size:16px">check</span> Copied';
-        setTimeout(() => {
-          btn.innerHTML = '<span class="ms" style="font-size:16px">content_copy</span> Copy';
-        }, 1600);
-      } catch (_) {}
-    };
-    openModal($('#upiModal'));
-  }
-
-  function wireUpiForm() {
-    const form = $('#upiForm');
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const status = $('#upiFormStatus');
-      const btn = $('#upiSubmitBtn');
-      const data = Object.fromEntries(new FormData(form).entries());
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
-
-      const endpoint = SETTINGS.donation?.form_endpoint;
-      try {
-        if (endpoint) {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-          });
-          if (!res.ok) throw new Error('Failed');
-        } else {
-          const to = SETTINGS.contact_email || '';
-          const subject = encodeURIComponent('AirSilo donation thanks');
-          const body = encodeURIComponent(
-            `Name: ${data.name || ''}\nEmail: ${data.email || ''}\nUTR: ${data.utr || ''}\nAmount: ${data.amount || ''}\n\n${data.message || ''}`
+      switch (id) {
+        case 'airsilo':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="5" y1="8" x2="31" y2="27" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#BEF264" />
+                  <stop offset="0.55" stopColor="#22D3EE" />
+                  <stop offset="1" stopColor="#34D399" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M10.5 26.5A5.5 5.5 0 0 1 9 15.71A8.2 8.2 0 0 1 25.4 15.5A5.5 5.5 0 0 1 25.5 26.5H10.5ZM19.3 10.6L13.6 18.4H17.4L16.1 24.2L22 16.2H18.2L19.3 10.6Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
           );
-          if (to) window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-        }
-        status.textContent = 'Thank you! Your note means a lot. 💙';
-        status.className = 'form-status ok';
-        form.reset();
-      } catch (_) {
-        status.textContent = 'Could not send right now — but thank you anyway!';
-        status.className = 'form-status err';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send thanks';
-      }
-    });
-  }
 
-  function openModal(modal) {
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    const close = () => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', onKey);
+        case 'waveflux':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="4" y1="18" x2="32" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#F472B6" />
+                  <stop offset="0.35" stopColor="#C084FC" />
+                  <stop offset="0.7" stopColor="#22D3EE" />
+                  <stop offset="1" stopColor="#BEF264" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M5 19.5C7.2 19.5 7.8 12 10.2 12C12.6 12 13.4 25.5 16 25.5C18.6 25.5 19.4 9 22 9C24.6 9 25.4 23 27.6 23C29.4 23 29.8 17 31.5 17"
+                stroke={`url(#${gid})`}
+                strokeWidth="3.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          );
+
+        case 'pixflux':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="5" y1="5" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#C084FC" />
+                  <stop offset="0.55" stopColor="#38BDF8" />
+                  <stop offset="1" stopColor="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M11 6C7.69 6 5 8.69 5 12V24C5 27.31 7.69 30 11 30H25C28.31 30 31 27.31 31 24V12C31 8.69 28.31 6 25 6H11ZM13.5 15.5C14.88 15.5 16 14.38 16 13C16 11.62 14.88 10.5 13.5 10.5C12.12 10.5 11 11.62 11 13C11 14.38 12.12 15.5 13.5 15.5ZM9.5 25.5L17 17.5L21.5 22L24 19.5L27 25.5H9.5Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'qrflux':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="6" y="6" width="10.5" height="10.5" rx="3.2" fill="#BEF264" />
+              <rect x="19.5" y="6" width="10.5" height="10.5" rx="3.2" fill="#22D3EE" />
+              <rect x="6" y="19.5" width="10.5" height="10.5" rx="3.2" fill="#F472B6" />
+              <rect x="19.5" y="19.5" width="10.5" height="10.5" rx="5.25" fill="#FBBF24" />
+            </svg>
+          );
+
+        case 'prismpick':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="6" y1="28" x2="30" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#F43F5E" />
+                  <stop offset="0.33" stopColor="#FBBF24" />
+                  <stop offset="0.66" stopColor="#BEF264" />
+                  <stop offset="1" stopColor="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M15.4 7.5C16.55 5.5 19.45 5.5 20.6 7.5L30.2 24.1C31.35 26.1 29.9 28.6 27.6 28.6H8.4C6.1 28.6 4.65 26.1 5.8 24.1L15.4 7.5Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'cryptsilo':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="7" y1="6" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#BEF264" />
+                  <stop offset="0.55" stopColor="#34D399" />
+                  <stop offset="1" stopColor="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M18 5L29 9.5V17.2C29 24 24.3 29.1 18 31C11.7 29.1 7 24 7 17.2V9.5L18 5ZM18 13C16.62 13 15.5 14.12 15.5 15.5C15.5 16.48 16.06 17.32 16.88 17.73L16.3 22.5H19.7L19.12 17.73C19.94 17.32 20.5 16.48 20.5 15.5C20.5 14.12 19.38 13 18 13Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'cropflow':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#38BDF8" />
+                  <stop offset="0.55" stopColor="#F472B6" />
+                  <stop offset="1" stopColor="#FBBF24" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M10.5 5.5C11.6 5.5 12.5 6.4 12.5 7.5V23.5H28.5C29.6 23.5 30.5 24.4 30.5 25.5C30.5 26.6 29.6 27.5 28.5 27.5H27.5V28.5C27.5 29.6 26.6 30.5 25.5 30.5C24.4 30.5 23.5 29.6 23.5 28.5V27.5H11C9.62 27.5 8.5 26.38 8.5 25V12.5H7.5C6.4 12.5 5.5 11.6 5.5 10.5C5.5 9.4 6.4 8.5 7.5 8.5H8.5V7.5C8.5 6.4 9.4 5.5 10.5 5.5ZM25.5 8.5H15.5V12.5H23.5V20.5H27.5V10.5C27.5 9.4 26.6 8.5 25.5 8.5Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'paperflow':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="7" y1="5" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FBBF24" />
+                  <stop offset="0.55" stopColor="#FB923C" />
+                  <stop offset="1" stopColor="#FB7185" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M10.5 5C8.57 5 7 6.57 7 8.5V27.5C7 29.43 8.57 31 10.5 31H25.5C27.43 31 29 29.43 29 27.5V12.5L21.5 5H10.5ZM20.5 8.2L25.8 13.5H22C21.17 13.5 20.5 12.83 20.5 12V8.2ZM12.5 18C11.67 18 11 18.67 11 19.5C11 20.33 11.67 21 12.5 21H23.5C24.33 21 25 20.33 25 19.5C25 18.67 24.33 18 23.5 18H12.5ZM12.5 23.5C11.67 23.5 11 24.17 11 25C11 25.83 11.67 26.5 12.5 26.5H19.5C20.33 26.5 21 25.83 21 25C21 24.17 20.33 23.5 19.5 23.5H12.5Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'chalchitra':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="8" y1="6" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#C084FC" />
+                  <stop offset="0.5" stopColor="#F472B6" />
+                  <stop offset="1" stopColor="#22D3EE" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M10 8.8C10 6.55 12.48 5.18 14.4 6.36L28.5 15.56C30.3 16.73 30.3 19.27 28.5 20.44L14.4 29.64C12.48 30.82 10 29.45 10 27.2V8.8Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'vidflux':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="5" y1="8" x2="31" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#22D3EE" />
+                  <stop offset="0.5" stopColor="#34D399" />
+                  <stop offset="1" stopColor="#BEF264" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M11 8C7.13 8 4 11.13 4 15V21C4 24.87 7.13 28 11 28H25C28.87 28 32 24.87 32 21V15C32 11.13 28.87 8 25 8H11ZM15.2 13.6C15.2 12.8 16.08 12.32 16.75 12.76L23.15 17.16C23.74 17.56 23.74 18.44 23.15 18.84L16.75 23.24C16.08 23.68 15.2 23.2 15.2 22.4V13.6Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'pdfflow':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="8" y1="5" x2="28" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#FB7185" />
+                  <stop offset="1" stopColor="#FBBF24" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M11 6C9.34 6 8 7.34 8 9V29.5C8 30.65 9.29 31.32 10.24 30.67L18 25.35L25.76 30.67C26.71 31.32 28 30.65 28 29.5V9C28 7.34 26.66 6 25 6H11Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        case 'vaultpad':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="7" y1="5" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#34D399" />
+                  <stop offset="0.55" stopColor="#22D3EE" />
+                  <stop offset="1" stopColor="#C084FC" />
+                </linearGradient>
+              </defs>
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M18 5C14.13 5 11 8.13 11 12V14.5H10C8.34 14.5 7 15.84 7 17.5V27.5C7 29.16 8.34 30.5 10 30.5H26C27.66 30.5 29 29.16 29 27.5V17.5C29 15.84 27.66 14.5 26 14.5H25V12C25 8.13 21.87 5 18 5ZM14.5 12C14.5 10.07 16.07 8.5 18 8.5C19.93 8.5 21.5 10.07 21.5 12V14.5H14.5V12ZM18 20.2C16.9 20.2 16 21.1 16 22.2C16 23.3 16.9 24.2 18 24.2C19.1 24.2 20 23.3 20 22.2C20 21.1 19.1 20.2 18 20.2Z"
+                fill={`url(#${gid})`}
+              />
+            </svg>
+          );
+
+        default:
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="11" fill="#BEF264" />
+            </svg>
+          );
+      }
     };
-    modal.querySelectorAll('[data-close]').forEach(el =>
-      el.addEventListener('click', close, { once: true }));
-    document.addEventListener('keydown', onKey);
-    setTimeout(() => modal.querySelector('.modal-close')?.focus(), 40);
-  }
 
-  function animateCounters() {
-    const els = $$('[data-count]');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        const target = parseInt(el.dataset.count, 10) || 0;
-        const dur = 1400;
-        const start = performance.now();
-        const tick = (now) => {
-          const p = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * eased);
-          if (p < 1) requestAnimationFrame(tick);
-          else el.textContent = target;
-        };
-        requestAnimationFrame(tick);
-        io.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-    els.forEach(el => io.observe(el));
-  }
+    /* ---------- Rich Preview Mockup (tries local screenshot, raw GitHub fallback, then UI mockup) ---------- */
+    const ScreenshotPreview = ({ tool }) => {
+      const [srcIndex, setSrcIndex] = useState(0);
+      const candidates = useMemo(() => {
+        return [tool.screenshotUrl, tool.screenshotFallbackUrl].filter(Boolean);
+      }, [tool.screenshotUrl, tool.screenshotFallbackUrl]);
 
-  function hydrateHeroIcons() {
-    $$('[data-hero-icon]').forEach(el => {
-      const id = el.dataset.heroIcon;
-      const tool = TOOLS.find(t => t.id === id);
-      if (tool && tool.logo) {
-        el.innerHTML = renderIcon(tool);
-        el.classList.add('has-custom-logo');
+      useEffect(() => {
+        setSrcIndex(0);
+      }, [tool.id, tool.screenshotUrl, tool.screenshotFallbackUrl]);
+
+      const activeSrc = candidates[srcIndex];
+
+      if (activeSrc) {
+        return (
+          <div className="screenshot-frame">
+            <div className="screenshot-topbar">
+              <span>{tool.filename || `${tool.id}.html`} — Live Screenshot</span>
+              <span style={{ color: '#bef264', fontWeight: 600 }}>● 100% Offline</span>
+            </div>
+            <img
+              src={activeSrc}
+              alt={`${tool.name} screenshot`}
+              onError={() => setSrcIndex((prev) => prev + 1)}
+              style={{ width: '100%', display: 'block', maxHeight: 340, objectFit: 'contain', background: '#070b09' }}
+            />
+          </div>
+        );
       }
-    });
-    attachLogoFallbacks(document);
-  }
-})();
-</script>
+
+      return (
+        <div className="screenshot-frame">
+          <div className="screenshot-topbar">
+            <span>{tool.type === 'html' ? `file:///${tool.filename}` : `${tool.name} Desktop App`}</span>
+            <span style={{ color: '#bef264', fontWeight: 600 }}>● Zero Network Calls</span>
+          </div>
+          <div style={{ padding: '24px 20px', display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 16, alignItems: 'center' }}>
+            <div style={{ background: '#0f1915', border: '1px dashed rgba(190, 242, 100, 0.3)', borderRadius: 12, padding: 20, textAlign: 'center' }}>
+              <div style={{ display: 'inline-flex', marginBottom: 8 }}>
+                <ToolLogo id={tool.id} size={42} />
+              </div>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#f2fbf6' }}>
+                {tool.type === 'installable' ? 'Local Desktop App' : 'Drop file here'}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: '#a6c3b4', marginTop: 4 }}>
+                Processed locally on your device
+              </div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ background: '#111c17', border: '1px solid rgba(190, 242, 100, 0.16)', borderRadius: 10, padding: '10px 12px', fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: '#a6c3b4' }}>Engine</span>
+                <strong style={{ color: '#f2fbf6', fontFamily: 'var(--font-mono)' }}>{tool.engine || 'Client-Side'}</strong>
+              </div>
+              <div style={{ background: '#111c17', border: '1px solid rgba(190, 242, 100, 0.16)', borderRadius: 10, padding: '10px 12px', fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: '#a6c3b4' }}>Version</span>
+                <strong style={{ color: tool.isBeta ? '#fcd34d' : '#bef264' }}>
+                  {tool.isBeta ? 'v1.0 Beta' : `${tool.version} Stable`}
+                </strong>
+              </div>
+              <div style={{ background: 'rgba(190, 242, 100, 0.1)', border: '1px solid rgba(190, 242, 100, 0.28)', borderRadius: 10, padding: '10px 12px', fontSize: '0.78rem', color: '#bef264', fontWeight: 600 }}>
+                {tool.size ? `Size: ${tool.size} • ` : ''}No uploads, no tracking
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* ---------- Seed Core Tools (Synced with airsilo.pages.dev & github.com/airsilo/airsilo) ---------- */
+    const RAW_REPO = 'https://raw.githubusercontent.com/airsilo/airsilo/main';
+    const CORE_TOOLS = [
+      {
+        id: 'waveflux',
+        name: 'WaveFlux',
+        type: 'html',
+        version: 'v1.0',
+        size: '~230 KB',
+        isBeta: false,
+        tagline: 'MP3, WAV, OGG, and more — convert audio locally with a clean waveform preview.',
+        description: 'WaveFlux converts audio files completely locally without uploading voice memos, music tracks, or recordings to any cloud server.',
+        features: [
+          'MP3, WAV, OGG & browser audio conversion',
+          'Clean waveform preview before export',
+          'Zero file size limits or upload queues',
+          'Single standalone HTML file'
+        ],
+        engine: 'Web Audio / Local Codec',
+        openUrl: './tools/audio-converter.html',
+        downloadUrl: './tools/audio-converter.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/audio-converter.html`,
+        filename: 'WaveFlux-audio-converter.html',
+        screenshotUrl: './admin/assets/uploads/aud-conv.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/aud-conv.webp`,
+      },
+      {
+        id: 'pixflux',
+        name: 'PixFlux',
+        type: 'html',
+        version: 'v1.0',
+        size: '~120 KB',
+        isBeta: false,
+        tagline: 'Convert PNG, JPEG, and WebP files locally. Adjust quality, preserve transparency, batch convert.',
+        description: 'Convert personal photos, ID scans, and design assets across PNG, JPEG, and WebP instantly using your local browser canvas.',
+        features: [
+          'PNG ↔ JPEG ↔ WebP conversion',
+          'Batch conversion in one go',
+          'Quality control & transparency preservation',
+          'Single standalone HTML file (~120 KB)'
+        ],
+        engine: 'HTML5 Canvas',
+        openUrl: './tools/image-converter.html',
+        downloadUrl: './tools/image-converter.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/image-converter.html`,
+        filename: 'PixFlux-image-converter.html',
+        screenshotUrl: './admin/assets/uploads/Image-converter.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/Image-converter.webp`,
+      },
+      {
+        id: 'qrflux',
+        name: 'QrFlux',
+        type: 'html',
+        version: 'v1.0',
+        size: '~90 KB',
+        isBeta: false,
+        tagline: 'Generate styled QR codes and scan them from your camera or an image — completely offline.',
+        description: 'Generate crisp styled QR codes or scan existing ones from your camera or uploaded images without sending Wi-Fi passwords or private links to tracking servers.',
+        features: [
+          'Generate styled QR codes locally',
+          'Scan QR codes via camera or image file',
+          'No tracking redirects or dynamic expiry',
+          'Lightweight standalone HTML (~90 KB)'
+        ],
+        engine: 'Local QR Matrix',
+        openUrl: './tools/qr-studio.html',
+        downloadUrl: './tools/qr-studio.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/qr-studio.html`,
+        filename: 'QrFlux-qr-studio.html',
+        screenshotUrl: './admin/assets/uploads/qr-stud.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/qr-stud.webp`,
+      },
+      {
+        id: 'prismpick',
+        name: 'PrismPick',
+        type: 'html',
+        version: 'v1.0',
+        size: '~85 KB',
+        isBeta: false,
+        tagline: 'Pick colors from any image, extract palettes, and preview combinations — perfect for designers.',
+        description: 'Inspect colors, build harmonious palettes, and sample exact pixel colors directly from any local image without uploading assets.',
+        features: [
+          'Pick exact colors directly from local images',
+          'Extract dominant color palettes',
+          'Copy HEX, RGB, and HSL values instantly',
+          'Lightweight standalone HTML (~85 KB)'
+        ],
+        engine: 'Canvas Pixel Sampler',
+        openUrl: './tools/color-studio.html',
+        downloadUrl: './tools/color-studio.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/color-studio.html`,
+        filename: 'PrismPick-color-studio.html',
+        screenshotUrl: './admin/assets/uploads/color-stud.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/color-stud.webp`,
+      },
+      {
+        id: 'cryptsilo',
+        name: 'CryptSilo',
+        type: 'html',
+        version: 'v1.0',
+        size: '~70 KB',
+        isBeta: false,
+        tagline: 'Generate MD5, SHA-1, SHA-256, SHA-512 hashes and strong passwords with an entropy meter.',
+        description: 'Verify file checksums and generate high-entropy passwords locally using browser Web Crypto APIs with zero network access.',
+        features: [
+          'MD5, SHA-1, SHA-256, SHA-512 hashing',
+          'Cryptographically random password generator',
+          'Built-in password entropy meter',
+          'Ideal for verifying installer checksums (~70 KB)'
+        ],
+        engine: 'Web Crypto API',
+        openUrl: './tools/hasher-password.html',
+        downloadUrl: './tools/hasher-password.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/hasher-password.html`,
+        filename: 'CryptSilo-hasher-password.html',
+        screenshotUrl: './admin/assets/uploads/hasher-pass.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/hasher-pass.webp`,
+      },
+      {
+        id: 'cropflow',
+        name: 'CropFlow',
+        type: 'html',
+        version: 'v1.0',
+        size: '~110 KB',
+        isBeta: false,
+        tagline: 'Resize, crop, and compress images with pixel precision, aspect-ratio lock, and size targets.',
+        description: 'Resize dimensions, lock aspect ratios, crop cleanly, and compress heavy images to target file sizes locally on your device.',
+        features: [
+          'Aspect-ratio lock & custom pixel dimensions',
+          'File-size target compression',
+          'Keep private photos off compression servers',
+          'Standalone offline HTML (~110 KB)'
+        ],
+        engine: 'Local Image Pipeline',
+        openUrl: './tools/image-resizer.html',
+        downloadUrl: './tools/image-resizer.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/image-resizer.html`,
+        filename: 'CropFlow-image-resizer.html',
+        screenshotUrl: './admin/assets/uploads/image-resizer.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/image-resizer.webp`,
+      },
+      {
+        id: 'paperflow',
+        name: 'PaperFlow',
+        type: 'html',
+        version: 'v1.0',
+        size: '~180 KB',
+        isBeta: true,
+        betaNote: 'PaperFlow is currently in Public Beta due to minor PDF handling edge cases. Updates ship regularly.',
+        tagline: 'Merge, split, rotate, and convert PDFs and documents (Beta) — without uploading a single page.',
+        description: 'Handle sensitive contracts, resumes, and records locally in your browser: merge/split PDFs, rotate & reorder pages, and convert Images → PDF.',
+        features: [
+          'PDF merge, split, rotate & reorder pages',
+          'Images → PDF local conversion',
+          'Zero server retention of sensitive PDFs',
+          'Active Beta with ongoing PDF fixes'
+        ],
+        engine: 'Client-Side PDF Engine',
+        openUrl: './tools/document-converter.html',
+        downloadUrl: './tools/document-converter.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/document-converter.html`,
+        filename: 'PaperFlow-document-converter.html',
+        screenshotUrl: './admin/assets/uploads/doc-conv.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/doc-conv.webp`,
+      },
+      {
+        id: 'chalchitra',
+        name: 'Chalchitra',
+        type: 'installable',
+        version: 'v1.0.0',
+        size: '69 MB',
+        isBeta: false,
+        tagline: 'Offline Windows media player built on libmpv with AMD, Intel & NVIDIA GPU acceleration.',
+        description: 'Chalchitra plays MP4, MKV, MOV, ProRes, H.265, WebM, and HDR smoothly offline on Windows—zero internet, zero telemetry, zero ads.',
+        features: [
+          'Built on libmpv for wide format playback',
+          'AMD, Intel & NVIDIA hardware acceleration',
+          'Plays MP4, MKV, MOV, ProRes, H.265, WebM & HDR',
+          'Installer (.exe) & Portable (.zip) available'
+        ],
+        engine: 'libmpv + GPU Hardware Accel',
+        detailsNote: 'Windows (69 MB) • Regularly updated media playback libraries. More details & builds on the Chalchitra page.',
+        downloadUrl: 'https://github.com/airsilo/chalchitra/releases/latest/download/Chalchitra-Setup-1.0.0.exe',
+        secondaryDownloadUrl: 'https://github.com/airsilo/chalchitra/releases/latest/download/Chalchitra-Portable-1.0.0.zip',
+        secondaryDownloadLabel: 'Portable ZIP',
+        pageUrl: './chalchitra/',
+        filename: 'Chalchitra-Setup-1.0.0.exe',
+      },
+      {
+        id: 'vidflux',
+        name: 'VidFlux',
+        type: 'installable',
+        version: 'v1.0.0',
+        isBeta: false,
+        tagline: 'Offline Windows video & audio converter up to 4K HDR / 8K with GPU acceleration & FFmpeg.',
+        description: 'Convert MP4, MOV, ProRes, MKV, H.265, WebM, and audio locally on Windows using regularly updated FFmpeg builds and AMD, Intel & NVIDIA hardware acceleration.',
+        features: [
+          'Powered by regularly updated FFmpeg builds',
+          'AMD, Intel & NVIDIA GPU acceleration',
+          'Supports up to 4K 10-bit HDR & 8K workflows',
+          'Zero watermarks, duration caps, or cloud queues'
+        ],
+        engine: 'FFmpeg + GPU Hardware Accel',
+        detailsNote: 'Windows x64 (.exe & .msi installers) • Regularly updated FFmpeg engine. More details on the VidFlux page.',
+        downloadUrl: 'https://github.com/airsilo/vidflux/releases/latest/download/VidFlux_1.0.0_x64-setup.exe',
+        secondaryDownloadUrl: 'https://github.com/airsilo/vidflux/releases/latest/download/VidFlux_1.0.0_x64_en-US.msi',
+        secondaryDownloadLabel: 'MSI Installer',
+        pageUrl: './vidflux/',
+        filename: 'VidFlux_1.0.0_x64-setup.exe',
+      }
+    ];
+
+    CORE_TOOLS.forEach((tool) => window.AirSilo.registerTool(tool));
+
+    /* ---------- Seed Coming Soon Tools ---------- */
+    [
+      {
+        id: 'pdfflow',
+        name: 'PdfFlow',
+        category: 'Documents',
+        tagline: 'Advanced PDF editing, form filling, and OCR — no uploads, ever.',
+      },
+      {
+        id: 'vaultpad',
+        name: 'VaultPad',
+        category: 'Standalone HTML',
+        tagline: 'Encrypted offline Markdown scratchpad locked with a local passphrase.',
+      }
+    ].forEach((item) => window.AirSilo.registerComingSoon(item));
+
+    /* ---------- Core Section 10: Intro / Hero ---------- */
+    const HeroSection = ({ onSelectTool }) => {
+      const showcaseTools = window.AirSilo.getTools().slice(0, 6);
+
+      return (
+        <section id="intro" className="hero">
+          <div className="container">
+            <div className="hero-grid">
+              <div>
+                <div className="eyebrow">
+                  <span className="pulse-dot" />
+                  <span>airsilo.space — Utilities, Unplugged</span>
+                </div>
+                <h1 className="hero-title">
+                  Private tools. <span className="gradient-text">Zero uploads.</span>
+                </h1>
+                <p className="hero-subtitle">
+                  Most websites force you to upload personal documents, photos, audio, and video to remote servers—or create an account for basic utilities. AirSilo runs completely offline on your device.
+                </p>
+
+                <div className="hero-ctas">
+                  <a href="#tools" className="btn btn-primary">
+                    Explore Offline Tools
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                  <a href="#promise" className="btn btn-secondary">
+                    Why Offline?
+                  </a>
+                </div>
+
+                <div className="trust-strip">
+                  <span className="trust-pill">✓ No Sign-In</span>
+                  <span className="trust-pill">✓ No Tracking</span>
+                  <span className="trust-pill">✓ No Internet Needed</span>
+                  <span className="trust-pill">✓ Regular Engine Updates</span>
+                </div>
+              </div>
+
+              {/* Interactive Floating Tool Preview Box */}
+              <div className="hero-showcase">
+                <div className="showcase-header">
+                  <div className="window-dots" aria-hidden="true">
+                    <span /><span /><span />
+                  </div>
+                  <div className="offline-chip">
+                    <span>●</span>
+                    <span>AIR-GAPPED READY</span>
+                  </div>
+                </div>
+
+                <div className="showcase-mini-grid">
+                  {showcaseTools.map((tool) => (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      className="mini-tool-tile"
+                      onClick={() => onSelectTool(tool)}
+                      title={`Open ${tool.name} details`}
+                    >
+                      <ToolLogo id={tool.id} size={32} />
+                      <span className="mini-tool-name">{tool.name}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="showcase-footer">
+                  <span>Click any icon to inspect & download</span>
+                  <span className="font-mono" style={{ color: '#bef264', fontWeight: 600 }}>v1.0 Suite</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* ---------- Core Section 20: Tools Grid ---------- */
+    const ToolsSection = ({ onSelectTool, onToast }) => {
+      const [filter, setFilter] = useState('all');
+      const [query, setQuery] = useState('');
+      const tools = window.AirSilo.getTools();
+
+      const filtered = useMemo(() => {
+        return tools.filter((t) => {
+          const matchesType = filter === 'all' || t.type === filter;
+          const q = query.trim().toLowerCase();
+          const matchesQuery =
+            !q ||
+            t.name.toLowerCase().includes(q) ||
+            t.tagline.toLowerCase().includes(q);
+          return matchesType && matchesQuery;
+        });
+      }, [tools, filter, query]);
+
+      return (
+        <section id="tools" className="section">
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="section-kicker">01 / Offline Toolkit</span>
+                <h2 className="section-title">Download once. Use forever.</h2>
+                <p className="section-desc">
+                  Standalone HTML tools run right in your browser or straight off a USB drive. Desktop apps handle heavy media conversion and playback locally.
+                </p>
+              </div>
+            </div>
+
+            <div className="toolbar">
+              <div className="filter-tabs" role="tablist" aria-label="Filter tools">
+                <button
+                  type="button"
+                  className={`filter-tab ${filter === 'all' ? 'active' : ''}`}
+                  onClick={() => setFilter('all')}
+                >
+                  All Tools ({tools.length})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-tab ${filter === 'html' ? 'active' : ''}`}
+                  onClick={() => setFilter('html')}
+                >
+                  Standalone HTML ({tools.filter((t) => t.type === 'html').length})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-tab ${filter === 'installable' ? 'active' : ''}`}
+                  onClick={() => setFilter('installable')}
+                >
+                  Desktop Apps ({tools.filter((t) => t.type === 'installable').length})
+                </button>
+              </div>
+
+              <div className="search-box">
+                <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  className="search-input"
+                  placeholder="Search tools (e.g., QR, audio, PDF)..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  aria-label="Search tools"
+                />
+              </div>
+            </div>
+
+            <div className="tools-grid">
+              {filtered.map((tool, index) => (
+                <article
+                  key={tool.id}
+                  className="tool-card"
+                  style={{ animationDelay: `${index * 45}ms` }}
+                  onClick={() => onSelectTool(tool)}
+                  tabIndex={0}
+                  role="button"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectTool(tool);
+                    }
+                  }}
+                >
+                  <div>
+                    <div className="tool-card-top">
+                      <div className="tool-logo-wrap">
+                        <ToolLogo id={tool.id} size={32} />
+                      </div>
+                      <div className="badges">
+                        <span className="badge badge-version">{tool.version}</span>
+                        {tool.isBeta && <span className="badge badge-beta">BETA</span>}
+                        <span className={`badge ${tool.type === 'html' ? 'badge-html' : 'badge-app'}`}>
+                          {tool.type === 'html' ? 'HTML' : 'Installable'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3 className="tool-name" style={{ marginTop: 16 }}>{tool.name}</h3>
+                    <p className="tool-tagline">{tool.tagline}</p>
+                  </div>
+
+                  <div className="tool-card-footer">
+                    {tool.type === 'installable' ? (
+                      <>
+                        <a
+                          href={tool.downloadUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary btn-sm"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (onToast) onToast(`Starting direct download for ${tool.name}...`);
+                          }}
+                        >
+                          Direct Download
+                        </a>
+                        <span className="card-action-hint">
+                          View details →
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="tool-meta-label">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bef264" strokeWidth="2.4">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          </svg>
+                          Offline HTML{tool.size ? ` · ${tool.size}` : ''}
+                        </span>
+                        <span className="card-action-hint">
+                          Preview & Download →
+                        </span>
+                      </>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {filtered.length === 0 && (
+              <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-soft)' }}>
+                No tools matched "{query}". Try clearing the search filter.
+              </div>
+            )}
+
+            {/* Regular Engine Updates Callout */}
+            <div className="engine-banner">
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '1.02rem', color: 'var(--text)', marginBottom: 4 }}>
+                  Regular Source Library & Engine Updates
+                </div>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+                  Underlying engines like <strong>FFmpeg</strong> and <strong>libmpv</strong> are kept regularly updated so your offline tools stay fast, secure, and compatible.
+                </div>
+              </div>
+              <span className="offline-chip">
+                <span>✓</span>
+                <span>Always Up-to-Date Locally</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* ---------- Core Section 25: Privacy Promise ---------- */
+    const PromiseSection = () => (
+      <section id="promise" className="section" style={{ paddingTop: 24 }}>
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="section-kicker">02 / Privacy Promise</span>
+              <h2 className="section-title">Turn off your Wi-Fi and verify it yourself.</h2>
+              <p className="section-desc">
+                Every AirSilo tool is built to work with zero cloud dependency—your files never leave your hardware.
+              </p>
+            </div>
+          </div>
+
+          <div className="promise-grid">
+            <div className="promise-card">
+              <div className="promise-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3 className="tool-name">Zero File Uploads</h3>
+              <p className="tool-tagline">Documents, audio, video, and photos are processed 100% locally in memory.</p>
+            </div>
+
+            <div className="promise-card">
+              <div className="promise-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                </svg>
+              </div>
+              <h3 className="tool-name">No Sign-In, No Ads</h3>
+              <p className="tool-tagline">No accounts, no paywalls, no cookies, and zero analytics tracking scripts.</p>
+            </div>
+
+            <div className="promise-card">
+              <div className="promise-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </div>
+              <h3 className="tool-name">Portable Forever</h3>
+              <p className="tool-tagline">Save any standalone HTML file to your laptop or USB drive and run it anytime offline.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    /* ---------- Core Section 30: Coming Soon ---------- */
+    const ComingSoonSection = () => {
+      const items = window.AirSilo.getComingSoon();
+      if (!items.length) return null;
+
+      return (
+        <section id="coming-soon" className="section" style={{ paddingTop: 24 }}>
+          <div className="container">
+            <div className="section-head">
+              <div>
+                <span className="section-kicker">03 / Roadmap</span>
+                <h2 className="section-title">Coming Soon to AirSilo</h2>
+                <p className="section-desc">
+                  More zero-upload utilities currently cooking in the offline lab.
+                </p>
+              </div>
+            </div>
+
+            <div className="coming-grid">
+              {items.map((item) => (
+                <div key={item.id} className="coming-card">
+                  <div className="tool-logo-wrap" style={{ opacity: 0.92 }}>
+                    <ToolLogo id={item.id} size={28} />
+                  </div>
+                  <div>
+                    <span className="coming-badge">
+                      <span className="pulse-dot" style={{ width: 6, height: 6 }} />
+                      Coming Soon • {item.category}
+                    </span>
+                    <h3 className="tool-name" style={{ marginBottom: 4 }}>{item.name}</h3>
+                    <p className="tool-tagline">{item.tagline}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* ---------- Core Section 40: Donations (#donate matches site _redirects) ---------- */
+    const DonationSection = ({ onToast }) => {
+      const [copied, setCopied] = useState(false);
+      const [qrIdx, setQrIdx] = useState(0);
+      const upiId = 'bhargov@superyes';
+      const qrCandidates = [
+        './admin/assets/uploads/upi-qr.png',
+        'https://raw.githubusercontent.com/airsilo/airsilo/main/admin/assets/uploads/upi-qr.png',
+      ];
+      const activeQr = qrCandidates[qrIdx];
+
+      const handleCopyUpi = async () => {
+        try {
+          await navigator.clipboard.writeText(upiId);
+          setCopied(true);
+          if (onToast) onToast(`Copied UPI ID: ${upiId}`);
+          setTimeout(() => setCopied(false), 2400);
+        } catch {
+          if (onToast) onToast(`UPI ID: ${upiId}`);
+        }
+      };
+
+      return (
+        <section id="donate" className="section">
+          <div className="container">
+            <div className="donate-box">
+              <span className="section-kicker">04 / Support Independence</span>
+              <h2 className="section-title">Keep it free. Keep it ad-free.</h2>
+              <p className="section-desc">
+                AirSilo will always be free, private, and ad-free. If a tool saved you time today, a small tip supports ongoing engine updates and new offline utilities.
+              </p>
+
+              <div className="donate-grid">
+                {/* UPI */}
+                <div className="donate-card">
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: 4 }}>UPI (India)</div>
+                    <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                      Scan QR or copy UPI ID — PhonePe, Paytm, GPay, BHIM, Amazon Pay.
+                    </div>
+                  </div>
+                  {activeQr && (
+                    <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0' }}>
+                      <img
+                        src={activeQr}
+                        alt="AirSilo UPI QR Code"
+                        onError={() => setQrIdx((i) => i + 1)}
+                        style={{ width: 132, height: 132, objectFit: 'contain', borderRadius: 12, border: '1px solid var(--border)', background: '#fff', padding: 6 }}
+                      />
+                    </div>
+                  )}
+                  <div className="upi-box">
+                    <span>{upiId}</span>
+                    <button type="button" className="btn btn-soft btn-sm" onClick={handleCopyUpi}>
+                      {copied ? 'Copied!' : 'Copy'}
+                    </button>
+                  </div>
+                  <a
+                    href={`upi://pay?pa=${encodeURIComponent(upiId)}&pn=AirSilo`}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Open UPI App
+                  </a>
+                </div>
+
+                {/* PayPal */}
+                <div className="donate-card">
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: 4 }}>PayPal</div>
+                    <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                      International one-time or recurring support via PayPal.me.
+                    </div>
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-soft)' }}>
+                    paypal.com/paypalme/airsilo
+                  </div>
+                  <a
+                    href="https://www.paypal.com/paypalme/airsilo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    Donate with PayPal →
+                  </a>
+                </div>
+
+                {/* Ko-fi */}
+                <div className="donate-card">
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: 4 }}>Ko-fi</div>
+                    <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                      Buy a coffee to fuel the next batch of offline utilities.
+                    </div>
+                  </div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-soft)' }}>
+                    ko-fi.com/airsilo
+                  </div>
+                  <a
+                    href="https://ko-fi.com/airsilo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Support on Ko-fi →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    /* Register Default Core Sections */
+    window.AirSilo.registerSection({ id: 'intro', order: 10, navLabel: null, Component: HeroSection });
+    window.AirSilo.registerSection({ id: 'tools', order: 20, navLabel: 'Tools', Component: ToolsSection });
+    window.AirSilo.registerSection({ id: 'promise', order: 25, navLabel: 'Privacy', Component: PromiseSection });
+    window.AirSilo.registerSection({ id: 'coming-soon', order: 30, navLabel: 'Roadmap', Component: ComingSoonSection });
+    window.AirSilo.registerSection({ id: 'donate', order: 40, navLabel: 'Donate', Component: DonationSection });
+
+    /* ---------- Interactive Tool Detail Modal ---------- */
+    const ToolModal = ({ tool, onClose, onToast }) => {
+      useEffect(() => {
+        if (!tool) return;
+        const onKey = (e) => {
+          if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, [tool, onClose]);
+
+      if (!tool) return null;
+
+      return (
+        <div
+          className="modal-backdrop"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-tool-title"
+        >
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="modal-close"
+              onClick={onClose}
+              aria-label="Close popup"
+            >
+              ✕
+            </button>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingRight: 40 }}>
+              <div className="tool-logo-wrap" style={{ width: 58, height: 58 }}>
+                <ToolLogo id={tool.id} size={36} />
+              </div>
+              <div>
+                <div className="badges" style={{ justifyContent: 'flex-start', marginBottom: 6 }}>
+                  <span className="badge badge-version">{tool.version}</span>
+                  {tool.isBeta && <span className="badge badge-beta">BETA</span>}
+                  <span className={`badge ${tool.type === 'html' ? 'badge-html' : 'badge-app'}`}>
+                    {tool.type === 'html' ? 'Standalone HTML' : 'Installable App'}
+                  </span>
+                </div>
+                <h2 id="modal-tool-title" className="font-display" style={{ margin: 0, fontSize: '1.65rem' }}>
+                  {tool.name}
+                </h2>
+              </div>
+            </div>
+
+            <p style={{ color: 'var(--text-muted)', marginTop: 14, marginBottom: 0 }}>
+              {tool.description}
+            </p>
+
+            {tool.isBeta && tool.betaNote && (
+              <div
+                style={{
+                  marginTop: 14,
+                  padding: '10px 14px',
+                  borderRadius: 12,
+                  background: 'var(--beta-bg)',
+                  border: '1px solid var(--beta-border)',
+                  color: 'var(--beta-text)',
+                  fontSize: '0.86rem',
+                  fontWeight: 500,
+                }}
+              >
+                <strong>Beta Notice:</strong> {tool.betaNote}
+              </div>
+            )}
+
+            {tool.type === 'installable' && tool.detailsNote && (
+              <div
+                style={{
+                  marginTop: 14,
+                  padding: '10px 14px',
+                  borderRadius: 12,
+                  background: 'var(--primary-soft)',
+                  border: '1px solid var(--primary-border)',
+                  color: 'var(--primary)',
+                  fontSize: '0.86rem',
+                }}
+              >
+                <strong>Details:</strong> {tool.detailsNote}
+              </div>
+            )}
+
+            <ScreenshotPreview tool={tool} />
+
+            <ul className="feature-list">
+              {(tool.features || []).map((feat, i) => (
+                <li key={i} className="feature-item">
+                  <span style={{ color: '#bef264', fontWeight: 700 }}>✓</span>
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="modal-actions">
+              {tool.type === 'html' ? (
+                <>
+                  <a
+                    href={tool.openUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Open in Browser
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => forceDownloadFile(tool.downloadUrl, tool.filename, onToast, tool.downloadFallbackUrl)}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download HTML ({tool.size || tool.filename})
+                  </button>
+                </>
+              ) : (
+                <>
+                  <a
+                    href={tool.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Direct Download ({tool.version}{tool.size ? ` · ${tool.size}` : ''})
+                  </a>
+                  {tool.secondaryDownloadUrl && (
+                    <a
+                      href={tool.secondaryDownloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-secondary"
+                    >
+                      {tool.secondaryDownloadLabel || 'Alternate Build'}
+                    </a>
+                  )}
+                  {tool.pageUrl && (
+                    <a
+                      href={tool.pageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-soft"
+                    >
+                      App Page →
+                    </a>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    /* Expose helpers & components for future pasted sections */
+    window.AirSilo.Components = { ToolLogo, ScreenshotPreview };
+    window.AirSilo.forceDownload = forceDownloadFile;
+
+    /* ---------- Main App Shell ---------- */
+    const App = () => {
+      useSyncExternalStore(window.AirSilo.subscribe, window.AirSilo.getVersion);
+      const [selectedToolId, setSelectedToolId] = useState(null);
+      const [toastMsg, setToastMsg] = useState(null);
+
+      const showToast = useCallback((msg) => {
+        setToastMsg(msg);
+      }, []);
+
+      useEffect(() => {
+        if (!toastMsg) return;
+        const timer = setTimeout(() => setToastMsg(null), 3600);
+        return () => clearTimeout(timer);
+      }, [toastMsg]);
+
+      const sections = window.AirSilo.getSections();
+      const tools = window.AirSilo.getTools();
+      const selectedTool = tools.find((t) => t.id === selectedToolId) || null;
+
+      return (
+        <>
+          <header className="navbar">
+            <div className="container navbar-inner">
+              <a href="https://airsilo.space" className="brand">
+                <ToolLogo id="airsilo" size={32} />
+                <span>AirSilo</span>
+                <span className="brand-tag">OFFLINE</span>
+              </a>
+
+              <nav className="nav-links" aria-label="Main navigation">
+                <a href="https://airsilo.space" className="nav-link">
+                  Home
+                </a>
+                {sections
+                  .filter((s) => s.navLabel)
+                  .map((s) => (
+                    <a key={s.id} href={`#${s.id}`} className="nav-link">
+                      {s.navLabel}
+                    </a>
+                  ))}
+              </nav>
+
+              <div className="nav-actions">
+                <a
+                  href="https://github.com/airsilo/airsilo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <main>
+            {sections.map(({ id, Component }) => (
+              <Component
+                key={id}
+                onSelectTool={(t) => setSelectedToolId(t.id)}
+                onToast={showToast}
+              />
+            ))}
+          </main>
+
+          <footer className="footer">
+            <div className="container footer-inner">
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+                  <ToolLogo id="airsilo" size={26} />
+                  <strong className="font-display" style={{ fontSize: '1.1rem' }}>AirSilo</strong>
+                  <a
+                    href="https://airsilo.space"
+                    className="font-mono"
+                    style={{ fontSize: '0.78rem', color: 'var(--primary)', textDecoration: 'none', fontWeight: 600 }}
+                  >
+                    airsilo.space
+                  </a>
+                </div>
+                <div style={{ fontSize: '0.86rem', color: 'var(--text-soft)' }}>
+                  Zero tracking • Zero sign-in • Hosted on Cloudflare Pages
+                </div>
+              </div>
+
+              <div className="footer-links">
+                <a href="https://airsilo.space" className="footer-link">
+                  Home
+                </a>
+                <a href="./chalchitra/" className="footer-link">
+                  Chalchitra
+                </a>
+                <a href="./vidflux/" className="footer-link">
+                  VidFlux
+                </a>
+                <a href="mailto:info@airsilo.space" className="footer-link">
+                  info@airsilo.space
+                </a>
+                <a
+                  href="https://github.com/airsilo/airsilo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+          </footer>
+
+          <ToolModal
+            tool={selectedTool}
+            onClose={() => setSelectedToolId(null)}
+            onToast={showToast}
+          />
+
+          {toastMsg && (
+            <div className="toast" role="status" aria-live="polite">
+              <span style={{ color: '#bef264' }}>●</span>
+              <span>{toastMsg}</span>
+            </div>
+          )}
+        </>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+  <!-- =========================================================================
+       PLUGGABLE EXTENSIONS ZONE
+       Paste future generated babel script snippets right below!
+       ========================================================================= -->
+
 </body>
 </html>
