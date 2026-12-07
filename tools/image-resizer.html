@@ -4,47 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0A0F">
+<meta name="theme-color" content="#070B09">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: blob:;media-src blob:;connect-src 'none';worker-src blob:;form-action 'none';base-uri 'none'">
 
-<title>CropFlow — by AirSilo</title>
+<title>CropFlow · Resize, Crop & Compress by AirSilo</title>
 
-<!-- Favicon: CropFlow mark, embedded as data URI -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='cf' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C4B5FD'/%3E%3Cstop offset='0.5' stop-color='%236EE7B7'/%3E%3Cstop offset='1' stop-color='%23FBCFE8'/%3E%3C/linearGradient%3E%3ClinearGradient id='cfInk' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B0A0F'/%3E%3Cstop offset='1' stop-color='%231A1530'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23cf)'/%3E%3Cpath d='M22 42 C 28 42, 28 32, 34 32 S 42 38, 42 32' fill='none' stroke='%236EE7B7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='0.35'/%3E%3Cpath d='M22 38 C 28 38, 28 26, 34 26 S 42 32, 42 26' fill='none' stroke='%236EE7B7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 24 V20 H24' fill='none' stroke='url(%23cfInk)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M44 24 V20 H40' fill='none' stroke='url(%23cfInk)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 40 V44 H24' fill='none' stroke='url(%23cfInk)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M44 40 V44 H40' fill='none' stroke='url(%23cfInk)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(32 32) rotate(-45) scale(0.45) translate(-32 -29)'%3E%3Cpath d='M32 12 C 34.5 12, 36 13.8, 36 16 V 20 H 28 V 16 C 28 13.8, 29.5 12, 32 12 Z' fill='url(%23cfInk)'/%3E%3Crect x='27' y='20' width='10' height='2.4' rx='1.2' fill='%236EE7B7'/%3E%3Crect x='29' y='22.4' width='6' height='18' rx='1.6' fill='url(%23cfInk)'/%3E%3Crect x='30.2' y='23.6' width='1.2' height='16' rx='0.6' fill='%236EE7B7' opacity='0.55'/%3E%3Cpath d='M30.6 40.4 L 32 46 L 33.4 40.4 Z' fill='%236EE7B7'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Favicon: CropFlow minimal logo, embedded as data URI -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 36 36' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='6' y1='6' x2='30' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2338BDF8'/%3E%3Cstop offset='0.55' stop-color='%23F472B6'/%3E%3Cstop offset='1' stop-color='%23FBBF24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='%23070B09'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M10.5 5.5C11.6 5.5 12.5 6.4 12.5 7.5V23.5H28.5C29.6 23.5 30.5 24.4 30.5 25.5C30.5 26.6 29.6 27.5 28.5 27.5H27.5V28.5C27.5 29.6 26.6 30.5 25.5 30.5C24.4 30.5 23.5 29.6 23.5 28.5V27.5H11C9.62 27.5 8.5 26.38 8.5 25V12.5H7.5C6.4 12.5 5.5 11.6 5.5 10.5C5.5 9.4 6.4 8.5 7.5 8.5H8.5V7.5C8.5 6.4 9.4 5.5 10.5 5.5ZM25.5 8.5H15.5V12.5H23.5V20.5H27.5V10.5C27.5 9.4 26.6 8.5 25.5 8.5Z' fill='url(%23g)'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap">
 <style>
 :root{
-  --primary:#C4B5FD; --on-primary:#2E1065; --primary-container:#5B21B6;
-  --secondary:#6EE7B7; --on-secondary:#064E3B; --secondary-container:#065F46;
-  --on-secondary-container:#D1FAE5;
-  --tertiary:#FBCFE8; --on-tertiary:#831843; --tertiary-container:#9D174D;
-  --error:#FCA5A5; --on-error:#450A0A;
-  --surface:#0B0A0F; --surface-container-low:#12101A; --surface-container:#181624;
-  --surface-container-high:#221F30; --surface-container-highest:#2C2838;
-  --on-surface:#E8E2F0; --on-surface-variant:#C8BFD8;
-  --outline:#8B82A0; --outline-variant:#3D3650;
-  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-xxl:40px; --r-full:999px;
-  --ease-emph:cubic-bezier(0.05,0.7,0.1,1);
-  --t-short:200ms; --t-med:400ms;
-  --shadow-1:0 2px 10px rgba(0,0,0,.45);
-  --shadow-5:0 26px 64px rgba(0,0,0,.65);
+  --primary:#BEF264; --primary-hover:#D9F99D; --on-primary:#061409;
+  --primary-soft:rgba(190,242,100,0.11); --primary-border:rgba(190,242,100,0.34);
+  --secondary:#22D3EE; --on-secondary:#042F2E; --secondary-container:rgba(34,211,238,0.14);
+  --on-secondary-container:#A5F3FC;
+  --tertiary:#C084FC; --on-tertiary:#2E1065;
+  --pink:#F472B6; --mint:#34D399; --amber:#FBBF24; --sky:#38BDF8;
+  --error:#FDA4AF; --on-error:#4C0519;
+
+  --surface:#070B09; --surface-container-low:#0B120E; --surface-container:#0E1713;
+  --surface-container-high:#14221C; --surface-container-highest:#1A2C24;
+  --on-surface:#F2FBF6; --on-surface-variant:#A6C3B4;
+  --outline:#759485; --outline-variant:rgba(190,242,100,0.16); --outline-strong:rgba(190,242,100,0.32);
+
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:24px; --r-xxl:32px; --r-full:999px;
+  --ease-emph:cubic-bezier(.22,1,.36,1);
+  --t-short:200ms; --t-med:360ms;
+  --shadow-1:0 4px 14px rgba(0,0,0,.5);
+  --shadow-5:0 28px 64px -12px rgba(0,0,0,.88), 0 0 32px -8px rgba(190,242,100,.18);
+  --font-display:'Syne','Plus Jakarta Sans',system-ui,sans-serif;
+  --font-sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0;min-height:100vh;overflow-x:hidden;
-  font-family:'Roboto',system-ui,-apple-system,'Segoe UI',sans-serif;
+  margin:0;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;
+  font-family:var(--font-sans);
   font-size:1rem;line-height:1.6;
   background:var(--surface);color:var(--on-surface);
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
 }
 [hidden]{display:none!important}
 img,canvas{max-width:100%}
-button{font-family:inherit}
+button,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:var(--r-xs)}
 
 /* ---------- icons ---------- */
@@ -54,170 +62,247 @@ button{font-family:inherit}
   display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;
   font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
   -webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;
+  transition:transform var(--t-short) var(--ease-emph);
   user-select:none;
 }
 .ms-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
 
-/* ---------- ambient background ---------- */
-.mesh{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at top,#1A1530 0%,var(--surface) 55%)}
-.mesh::before,.mesh::after,.mesh .blob{content:"";position:absolute;border-radius:50%;filter:blur(120px);opacity:.35}
-.mesh::before{width:620px;height:620px;background:#7C3AED;top:-200px;left:-160px;animation:drift1 26s ease-in-out infinite}
-.mesh::after{width:560px;height:560px;background:#10B981;top:30%;right:-200px;animation:drift2 32s ease-in-out infinite}
-.mesh .blob{width:520px;height:520px;background:#EC4899;bottom:-180px;left:30%;animation:drift3 38s ease-in-out infinite}
-@keyframes drift1{50%{transform:translate(80px,60px) scale(1.15)}}
-@keyframes drift2{50%{transform:translate(-90px,50px) scale(1.1)}}
-@keyframes drift3{50%{transform:translate(50px,-80px) scale(1.12)}}
-.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* ---------- ambient neon dot-grid & glows ---------- */
+.mesh{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(190,242,100,.13) 0%,transparent 40%),
+    radial-gradient(circle at 88% 14%,rgba(56,189,248,.12) 0%,transparent 40%),
+    radial-gradient(circle at 76% 78%,rgba(244,114,182,.09) 0%,transparent 44%),
+    radial-gradient(circle at 18% 85%,rgba(251,191,36,.08) 0%,transparent 42%),
+    radial-gradient(rgba(190,242,100,.14) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,28px 28px;
+  background-position:0 0,0 0,0 0,0 0,14px 14px;
+}
+.mesh::before,.mesh::after,.mesh .blob{content:"";position:absolute;border-radius:50%;filter:blur(130px);opacity:.26}
+.mesh::before{width:540px;height:540px;background:#BEF264;top:-220px;left:-160px;animation:drift1 26s ease-in-out infinite}
+.mesh::after{width:520px;height:520px;background:#38BDF8;top:28%;right:-200px;animation:drift2 32s ease-in-out infinite}
+.mesh .blob{width:480px;height:480px;background:#F472B6;bottom:-180px;left:28%;animation:drift3 38s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate(70px,50px) scale(1.12)}}
+@keyframes drift2{50%{transform:translate(-80px,45px) scale(1.08)}}
+@keyframes drift3{50%{transform:translate(45px,-70px) scale(1.1)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ---------- layout ---------- */
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+main.wrap{flex:1 0 auto;padding-bottom:56px}
 @supports(padding:max(0px)){
-  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
 }
 
 /* ---------- header ---------- */
 .topbar{
   position:sticky;top:0;z-index:60;
-  background:rgba(11,10,15,.72);
-  backdrop-filter:blur(18px) saturate(160%);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  background:rgba(7,11,9,.80);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
   border-bottom:1px solid var(--outline-variant);
+  padding-top:env(safe-area-inset-top);
 }
 .topbar-inner{display:flex;align-items:center;gap:12px;min-height:58px;padding-top:8px;padding-bottom:8px}
 
-/* brand cluster: logo + CropFlow + by AirSilo */
 .brand{
-  display:inline-flex;align-items:center;gap:10px;
-  text-decoration:none;color:inherit;
-  flex:1;min-width:0;
-  border-radius:var(--r-md);
-  transition:transform var(--t-short) var(--ease-emph);
+  display:inline-flex;align-items:center;gap:11px;
+  flex-shrink:0;
 }
-.brand:hover .logo-mark{transform:rotate(-4deg) scale(1.06)}
 .logo-mark{
-  display:inline-flex;flex-shrink:0;
-  border-radius:var(--r-md);
-  transition:transform var(--t-short) var(--ease-emph);
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:#09110E;border:1px solid rgba(190,242,100,.28);
+  transition:transform var(--t-med) var(--ease-emph),box-shadow var(--t-med) var(--ease-emph);
 }
-.brand-text{display:flex;flex-direction:column;gap:0;min-width:0;line-height:1.15}
+.brand:hover .logo-mark{transform:rotate(-4deg) scale(1.06);box-shadow:0 0 18px rgba(190,242,100,.28)}
+.brand-text{display:flex;flex-direction:column;gap:0;min-width:0;line-height:1.12}
 .brand-name{
-  font-weight:900;font-size:1.0625rem;letter-spacing:-.025em;
-  background:linear-gradient(120deg,var(--primary) 0%,var(--secondary) 55%,var(--tertiary) 100%);
+  font-family:var(--font-display);font-weight:800;font-size:1.08rem;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#38BDF8 0%,#F472B6 48%,#FBBF24 76%,#BEF264 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  white-space:nowrap;
 }
 .brand-by{
-  font-size:.6875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--on-surface-variant);opacity:.85;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--on-surface-variant);
 }
-.brand-by b{color:var(--secondary);font-weight:800;letter-spacing:.05em}
+.hdr-divider{width:1px;height:22px;background:var(--outline-variant);flex-shrink:0}
+.hdr-tool{
+  display:flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.04em;color:var(--on-surface-variant);
+}
+.hdr-tool .ms{font-size:18px;color:var(--primary)}
+.hdr-tool span:last-child{color:var(--on-surface)}
+@media (max-width:520px){.hdr-divider,.hdr-tool{display:none}}
+.hdr-spacer{flex:1}
 
 .icon-btn{
   display:inline-flex;align-items:center;justify-content:center;
   width:40px;height:40px;flex-shrink:0;
-  border-radius:var(--r-md);border:1px solid transparent;
-  background:transparent;color:var(--on-surface-variant);cursor:pointer;
+  border-radius:var(--r-full);border:1px solid var(--outline-variant);
+  background:var(--surface-container-high);color:var(--on-surface-variant);cursor:pointer;
   transition:all var(--t-short) var(--ease-emph);
 }
-.icon-btn:hover{background:var(--surface-container-high);color:var(--on-surface);transform:rotate(-4deg) scale(1.06);border-radius:var(--r-lg)}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--surface-container-highest);box-shadow:0 0 16px rgba(190,242,100,.2)}
 .icon-btn:active{transform:scale(.94)}
-.icon-btn[aria-pressed="true"]{color:var(--primary);background:rgba(196,181,253,.12);border-color:var(--outline-variant)}
+.icon-btn[aria-pressed="true"]{color:var(--on-primary);background:var(--primary);border-color:var(--primary)}
 
 /* ---------- hero ---------- */
-.hero{padding:44px 0 26px;text-align:center}
+.hero{padding:44px 0 28px;text-align:center}
+.privacy-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;
+  padding:7px 16px 7px 14px;border-radius:var(--r-full);
+  background:var(--primary-soft);border:1px solid var(--primary-border);
+  color:var(--primary);font-family:var(--font-mono);font-size:.6875rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.05em;
+  box-shadow:0 0 18px rgba(190,242,100,.12);
+}
+.privacy-badge .ms{font-size:16px}
 .hero h1{
-  margin:0 0 14px;
-  font-size:clamp(2.2rem,5.6vw,3.9rem);
-  font-weight:900;letter-spacing:-.045em;line-height:1.04;
-  background:linear-gradient(120deg,var(--primary) 0%,var(--secondary) 45%,var(--tertiary) 100%);
+  font-family:var(--font-display);margin:0 0 14px;
+  font-size:clamp(2.3rem,5.8vw,4.3rem);
+  font-weight:800;letter-spacing:-.045em;line-height:1.02;
+  background:linear-gradient(125deg,#F2FBF6 8%,#BEF264 50%,#38BDF8 92%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.lede{margin:0 auto;max-width:640px;color:var(--on-surface-variant);font-size:1rem;line-height:1.65}
-.privacy-badge{
-  display:inline-flex;align-items:center;gap:8px;margin-top:20px;
-  padding:8px 18px;border-radius:var(--r-full);
-  background:rgba(110,231,183,.10);border:1px solid rgba(110,231,183,.35);
-  color:var(--secondary);font-size:.75rem;font-weight:700;letter-spacing:.02em;
-}
-.privacy-badge .ms{font-size:17px}
+.lede{margin:0 auto;max-width:630px;color:var(--on-surface-variant);font-size:clamp(.96rem,1.4vw,1.06rem);line-height:1.65}
 
 /* ---------- buttons ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   padding:10px 22px;min-height:40px;border-radius:var(--r-full);
-  font-size:.875rem;font-weight:600;border:1px solid transparent;
+  font-size:.875rem;font-weight:700;border:1px solid transparent;
   cursor:pointer;text-decoration:none;white-space:nowrap;
   transition:all var(--t-short) var(--ease-emph);
 }
 .btn .ms{font-size:18px}
-.btn:active{transform:scale(.96)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-filled{background:linear-gradient(135deg,var(--primary),var(--tertiary));color:var(--on-primary)}
-.btn-filled:hover:not(:disabled){box-shadow:0 8px 26px rgba(196,181,253,.32)}
-.btn-tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
-.btn-outlined{background:transparent;border-color:var(--outline);color:var(--on-surface)}
-.btn-outlined:hover:not(:disabled){border-color:var(--primary);color:var(--primary);background:rgba(196,181,253,.07)}
+.btn:active:not(:disabled){transform:scale(.96)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn-filled{
+  background:linear-gradient(135deg,#D9F99D 0%,#BEF264 55%,#34D399 100%);
+  color:var(--on-primary);
+  box-shadow:0 8px 22px -6px rgba(190,242,100,.48);
+}
+.btn-filled:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 12px 28px -4px rgba(190,242,100,.62)}
+.btn-tonal{background:var(--secondary-container);color:var(--secondary);border-color:rgba(34,211,238,.34)}
+.btn-tonal:hover:not(:disabled){background:rgba(34,211,238,.22);transform:translateY(-1px)}
+.btn-outlined{background:var(--surface-container-high);border-color:var(--outline-strong);color:var(--on-surface)}
+.btn-outlined:hover:not(:disabled){border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.btn-sm{padding:7px 14px;min-height:34px;font-size:.8rem}
+.btn-sm .ms{font-size:16px}
 
 /* ---------- dropzone ---------- */
 .dropzone{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  padding:56px 24px;text-align:center;cursor:pointer;
-  border:2px dashed var(--outline-variant);border-radius:var(--r-lg);
-  background:linear-gradient(145deg,rgba(28,24,38,.6),rgba(18,16,26,.4));
-  transition:border-color var(--t-med) var(--ease-emph),background var(--t-med) var(--ease-emph),border-radius var(--t-med) var(--ease-emph),transform var(--t-med) var(--ease-emph);
+  padding:54px 24px;text-align:center;cursor:pointer;
+  border:2px dashed var(--outline-strong);border-radius:var(--r-lg);
+  background:linear-gradient(165deg,rgba(16,26,21,.72),rgba(11,18,15,.8));
+  transition:border-color var(--t-med) var(--ease-emph),background var(--t-med) var(--ease-emph),border-radius var(--t-med) var(--ease-emph),transform var(--t-med) var(--ease-emph),box-shadow var(--t-med) var(--ease-emph);
 }
 .dropzone:hover,.dropzone:focus-visible,.dropzone.drag{
-  border-color:var(--primary);background:rgba(196,181,253,.06);
-  border-radius:var(--r-xl);transform:translateY(-6px);
+  border-color:var(--primary);background:var(--primary-soft);
+  border-radius:var(--r-xl);transform:translateY(-4px);
+  box-shadow:0 0 32px -8px rgba(190,242,100,.2);
 }
-.dz-icon{font-size:56px;color:var(--primary);transition:transform var(--t-med) var(--ease-emph)}
-.dropzone:hover .dz-icon{transform:scale(1.08) rotate(-4deg)}
-.dropzone h2{margin:6px 0 0;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em}
+.dz-icon-wrap{
+  width:68px;height:68px;border-radius:var(--r-md);
+  background:linear-gradient(135deg,rgba(190,242,100,.18),rgba(56,189,248,.14));
+  border:1px solid var(--primary-border);
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--t-med) var(--ease-emph);
+}
+.dropzone:hover .dz-icon-wrap,.dropzone.drag .dz-icon-wrap{border-radius:var(--r-lg);transform:scale(1.06) rotate(-4deg);box-shadow:0 0 22px rgba(190,242,100,.24)}
+.dz-icon{font-size:34px;color:var(--primary)}
+.dropzone h2{font-family:var(--font-display);margin:4px 0 0;font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
 .dropzone p{margin:0 0 12px;color:var(--on-surface-variant);font-size:.875rem}
+
+/* ---------- quick preset bar on dropzone ---------- */
+.quick-strip{
+  margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+}
+.quick-pill{
+  font-family:var(--font-mono);font-size:.7rem;font-weight:600;color:var(--on-surface-variant);
+  padding:5px 12px;border-radius:var(--r-full);
+  background:var(--surface-container-high);border:1px solid var(--outline-variant);
+}
 
 /* ---------- cards ---------- */
 .card{
-  background:linear-gradient(145deg,rgba(28,24,38,.85),rgba(18,16,26,.7));
+  background:linear-gradient(165deg,rgba(16,26,21,.96) 0%,rgba(11,18,15,.98) 100%);
   border:1px solid var(--outline-variant);border-radius:var(--r-xl);
   padding:24px;
-  transition:transform var(--t-med) var(--ease-emph),border-radius var(--t-med) var(--ease-emph),box-shadow var(--t-med) var(--ease-emph);
+  transition:transform var(--t-med) var(--ease-emph),border-radius var(--t-med) var(--ease-emph),box-shadow var(--t-med) var(--ease-emph),border-color var(--t-med) var(--ease-emph);
 }
-.card:not(.no-hover):hover{transform:translateY(-6px);border-radius:var(--r-xxl);box-shadow:var(--shadow-5)}
+.card:not(.no-hover):hover{
+  transform:translateY(-4px);border-color:var(--primary-border);
+  box-shadow:0 16px 38px -12px rgba(0,0,0,.78),0 0 24px -8px rgba(190,242,100,.18);
+}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.card-head h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1.1875rem;font-weight:700;letter-spacing:-.01em}
-.card-head h2 .ms{font-size:20px;color:var(--primary)}
+.card-head h2{font-family:var(--font-display);display:flex;align-items:center;gap:9px;margin:0;font-size:1.1875rem;font-weight:700;letter-spacing:-.02em}
+.card-head h2 .ms{font-size:21px;color:var(--primary)}
 
 /* ---------- editor ---------- */
-.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
-.file-name{font-size:.8125rem;font-weight:600;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-@media(min-width:1000px){.editor-grid{grid-template-columns:minmax(0,1.4fr) minmax(330px,.72fr)}}
+.toolbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px;
+  padding:12px 16px;border-radius:var(--r-lg);
+  background:var(--surface-container);border:1px solid var(--outline-variant);
+}
+.file-name{
+  font-family:var(--font-mono);font-size:.78rem;font-weight:600;color:var(--on-surface-variant);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:140px;
+}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media(min-width:1000px){.editor-grid{grid-template-columns:minmax(0,1.35fr) minmax(350px,.75fr)}}
+
+/* transform bar */
+.xform-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;
+  padding:8px 10px;border-radius:var(--r-md);
+  background:var(--surface-container-low);border:1px solid var(--outline-variant);
+}
+.xform-bar .btn-sm{padding:6px 12px;min-height:32px;font-size:.76rem}
+.tilt-wrap{display:flex;align-items:center;gap:8px;flex:1 1 180px;min-width:160px;padding-left:6px}
+.tilt-wrap span{font-family:var(--font-mono);font-size:.72rem;font-weight:600;color:var(--on-surface-variant);white-space:nowrap}
+.tilt-wrap b{font-family:var(--font-mono);font-size:.74rem;color:var(--primary);min-width:36px;text-align:right}
+.tilt-wrap input[type=range]{flex:1;min-width:70px;height:18px}
 
 /* stage */
 .stage-wrap{padding:6px;display:flex;justify-content:center}
 .stage{
   position:relative;margin:0 auto;overflow:hidden;
-  border-radius:var(--r-sm);background:#0F0D16;
-  background-image:repeating-conic-gradient(#1b1826 0% 25%,#221f30 0% 50%);
+  border-radius:var(--r-sm);background:#09110E;
+  background-image:repeating-conic-gradient(#0d1612 0% 25%,#14221b 0% 50%);
   background-size:18px 18px;background-position:50% 50%;
   box-shadow:inset 0 0 0 1px var(--outline-variant);
 }
-.stage img{display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.stage.drag-over{box-shadow:inset 0 0 0 2px var(--primary),0 0 24px rgba(190,242,100,.25)}
+.stage canvas{display:block;pointer-events:none;user-select:none}
 .cropbox{
   position:absolute;border:1.5px solid var(--primary);
-  box-shadow:0 0 0 9999px rgba(5,4,10,.6);
+  box-shadow:0 0 0 9999px rgba(4,7,6,.68);
   cursor:move;touch-action:none;
   transition:box-shadow var(--t-short) var(--ease-emph);
 }
-.cropbox:focus-visible{outline:none;box-shadow:0 0 0 9999px rgba(5,4,10,.6),0 0 0 3px rgba(196,181,253,.4)}
+.cropbox:focus-visible{outline:none;box-shadow:0 0 0 9999px rgba(4,7,6,.68),0 0 0 3px rgba(190,242,100,.4)}
 .cropbox .gl{
   position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(190,242,100,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(190,242,100,.22) 1px,transparent 1px);
   background-size:33.333% 33.333%;background-position:-1px -1px;
+}
+.crop-badge{
+  position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  pointer-events:none;white-space:nowrap;
+  padding:2px 9px;border-radius:var(--r-full);
+  background:rgba(7,11,9,.84);border:1px solid var(--primary-border);
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;color:var(--primary);
+  box-shadow:0 2px 10px rgba(0,0,0,.55);
 }
 .hnd{
   position:absolute;width:15px;height:15px;border-radius:var(--r-xs);
-  background:var(--primary);border:2px solid #0B0A0F;
+  background:var(--primary);border:2px solid #061409;
   transform:translate(-50%,-50%);touch-action:none;
   transition:transform var(--t-short) var(--ease-emph);
 }
@@ -232,19 +317,19 @@ button{font-family:inherit}
 .hnd[data-dir="e"]{left:100%;top:50%;cursor:ew-resize}
 
 /* chips + segmented */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .chip{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 14px;min-height:32px;border-radius:var(--r-full);
+  display:inline-flex;align-items:center;gap:5px;
+  padding:6px 13px;min-height:31px;border-radius:var(--r-full);
   border:1px solid var(--outline-variant);background:var(--surface-container-high);
-  color:var(--on-surface-variant);font-size:.75rem;font-weight:600;
+  color:var(--on-surface-variant);font-family:var(--font-mono);font-size:.73rem;font-weight:600;
   cursor:pointer;transition:all var(--t-short) var(--ease-emph);white-space:nowrap;
 }
-.chip:hover{border-color:var(--primary);color:var(--on-surface);transform:translateY(-2px)}
+.chip:hover{border-color:var(--primary);color:var(--on-surface);transform:translateY(-1px)}
 .chip:active{transform:scale(.96)}
-.chip[aria-pressed="true"]{background:rgba(196,181,253,.16);border-color:var(--primary);color:var(--primary)}
+.chip[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
 .seg{
-  display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;
+  display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;
   background:var(--surface-container-high);border:1px solid var(--outline-variant);
   border-radius:var(--r-full);
 }
@@ -257,32 +342,43 @@ button{font-family:inherit}
 }
 .seg button .ms{font-size:17px}
 .seg button:hover{color:var(--on-surface)}
-.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--primary),var(--tertiary));color:var(--on-primary)}
+.seg button[aria-pressed="true"]{
+  background:linear-gradient(135deg,#D9F99D 0%,#BEF264 55%,#34D399 100%);
+  color:var(--on-primary);font-weight:700;
+}
 
 /* inputs */
 .inp{
-  width:100%;padding:12px 16px;border-radius:var(--r-sm);
+  width:100%;padding:10px 14px;border-radius:var(--r-sm);
   border:1px solid var(--outline-variant);background:var(--surface-container-high);
-  color:var(--on-surface);font-family:inherit;font-size:.9375rem;font-weight:500;
+  color:var(--on-surface);font-family:var(--font-mono);font-size:.9rem;font-weight:600;
   outline:none;appearance:none;-moz-appearance:textfield;
   transition:border-color var(--t-short) var(--ease-emph),box-shadow var(--t-short) var(--ease-emph),border-radius var(--t-short) var(--ease-emph);
 }
 .inp::-webkit-outer-spin-button,.inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.inp:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(196,181,253,.18);border-radius:var(--r-md)}
+.inp:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(190,242,100,.18);border-radius:var(--r-md)}
 
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field>span{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--on-surface-variant)}
+.field>span{font-family:var(--font-mono);font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--on-surface-variant)}
 .wh-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
 
 .group{padding:16px 0;border-top:1px solid var(--outline-variant)}
 .group:first-of-type{border-top:0;padding-top:0}
 .group:last-of-type{padding-bottom:0}
 .group-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:.875rem;font-weight:700}
-.hint{font-size:.75rem;font-weight:500;color:var(--on-surface-variant)}
-.hint b{color:var(--primary)}
+.hint{font-size:.76rem;font-weight:500;color:var(--on-surface-variant)}
+.hint b{font-family:var(--font-mono);color:var(--primary)}
+.hint.warn{color:var(--amber)}
+
+.alpha-tip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:10px;padding:9px 12px;border-radius:var(--r-md);
+  background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.28);
+  font-size:.76rem;color:var(--secondary);
+}
 
 .range-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 2px;font-size:.8125rem;font-weight:600;color:var(--on-surface-variant)}
-.range-row b{color:var(--primary);font-weight:700}
+.range-row b{font-family:var(--font-mono);color:var(--primary);font-weight:700}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--surface-container-highest)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--primary);transition:transform var(--t-short) var(--ease-emph)}
@@ -290,42 +386,59 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
 input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--surface-container-highest)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--surface);border-radius:50%;background:var(--primary)}
 
-.bg-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.8125rem;font-weight:600;color:var(--on-surface-variant)}
-input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outline-variant);border-radius:var(--r-xs);background:var(--surface-container-high);cursor:pointer}
+.bg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.8125rem;font-weight:600;color:var(--on-surface-variant)}
+input[type=color]{width:40px;height:32px;padding:2px;border:1px solid var(--outline-variant);border-radius:var(--r-xs);background:var(--surface-container-high);cursor:pointer}
+.bg-swatch{
+  width:24px;height:24px;border-radius:var(--r-full);border:1.5px solid var(--outline-strong);cursor:pointer;
+  transition:transform var(--t-short) var(--ease-emph);
+}
+.bg-swatch:hover{transform:scale(1.14);border-color:var(--primary)}
 
 .switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.875rem;font-weight:600;user-select:none}
 .switch input{position:absolute;opacity:0;width:0;height:0}
 .switch .track{position:relative;width:44px;height:24px;border-radius:var(--r-full);background:var(--surface-container-highest);border:1px solid var(--outline-variant);transition:all var(--t-short) var(--ease-emph);flex-shrink:0}
 .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--outline);transition:all var(--t-short) var(--ease-emph)}
-.switch input:checked + .track{background:rgba(196,181,253,.25);border-color:var(--primary)}
+.switch input:checked + .track{background:var(--primary-soft);border-color:var(--primary)}
 .switch input:checked + .track::after{transform:translateX(20px);background:var(--primary)}
-.switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(196,181,253,.25)}
+.switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(190,242,100,.25)}
 
 .target-row{display:flex;align-items:center;gap:10px;margin-top:12px}
 .target-row .inp{max-width:140px}
-.target-row span{font-size:.875rem;font-weight:700;color:var(--on-surface-variant)}
+.target-row span{font-family:var(--font-mono);font-size:.82rem;font-weight:700;color:var(--on-surface-variant)}
 
 /* ---------- result ---------- */
-.result-card{margin-top:18px}
-.result-body{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-@media(min-width:760px){.result-body{grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr)}}
+.result-card{margin-top:20px}
+.result-body{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:760px){.result-body{grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr)}}
 .preview-box{
-  display:flex;align-items:center;justify-content:center;min-height:200px;padding:16px;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;min-height:220px;padding:16px;
   border-radius:var(--r-lg);border:1px solid var(--outline-variant);
-  background-image:repeating-conic-gradient(#1b1826 0% 25%,#221f30 0% 50%);
+  background-image:repeating-conic-gradient(#0d1612 0% 25%,#14221b 0% 50%);
   background-size:18px 18px;background-position:50% 50%;overflow:hidden;
 }
-.preview-box canvas{display:block;max-width:100%;max-height:340px;border-radius:2px;box-shadow:var(--shadow-1)}
-.kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--outline-variant);font-size:.8125rem}
+.preview-box canvas{display:block;max-width:100%;max-height:360px;border-radius:2px;box-shadow:var(--shadow-1)}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--outline-variant);font-size:.82rem}
 .kv:last-of-type{border-bottom:0}
 .kv span{color:var(--on-surface-variant);font-weight:600}
-.kv b{font-weight:700;color:var(--on-surface);text-align:right;word-break:break-word}
-.kv b.good{color:var(--secondary)}
-.kv b.warn{color:#FBBF24}
-.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.kv b{font-family:var(--font-mono);font-weight:700;color:var(--on-surface);text-align:right;word-break:break-word}
+.kv b.good{color:var(--mint)}
+.kv b.warn{color:var(--amber)}
+
+.out-name-row{
+  display:flex;align-items:center;gap:8px;margin-top:14px;
+}
+.out-name-row .inp{padding:9px 12px;font-size:.82rem}
+.out-ext{
+  font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:var(--primary);
+  padding:8px 12px;border-radius:var(--r-sm);
+  background:var(--primary-soft);border:1px solid var(--primary-border);flex-shrink:0;
+}
+
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .spinner{
   width:15px;height:15px;border-radius:50%;
-  border:2px solid rgba(196,181,253,.25);border-top-color:var(--primary);
+  border:2px solid rgba(190,242,100,.25);border-top-color:var(--primary);
   animation:spin .7s linear infinite;display:inline-block;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -333,33 +446,40 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 /* ---------- modal ---------- */
 .scrim{
   position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:rgba(0,0,0,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(3,6,5,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   opacity:0;pointer-events:none;transition:opacity var(--t-med) var(--ease-emph);
 }
 .scrim.open{opacity:1;pointer-events:auto}
 .modal{
-  width:100%;max-width:540px;max-height:84vh;overflow:auto;padding:26px;
-  background:var(--surface-container);border:1px solid var(--outline-variant);
+  width:100%;max-width:560px;max-height:84vh;overflow:auto;padding:26px;
+  background:var(--surface-container);border:1px solid var(--outline-strong);
   border-radius:var(--r-xl);box-shadow:var(--shadow-5);
-  transform:translateY(32px) scale(.94);opacity:0;
+  transform:translateY(28px) scale(.95);opacity:0;
   transition:transform var(--t-med) var(--ease-emph),opacity var(--t-med) var(--ease-emph);
 }
 .scrim.open .modal{transform:none;opacity:1}
-.modal h2{margin:0 0 6px;font-size:1.375rem;font-weight:800;letter-spacing:-.02em}
+.modal h2{font-family:var(--font-display);margin:0 0 6px;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:var(--primary)}
 .modal p{color:var(--on-surface-variant);font-size:.9375rem}
-.modal ul{margin:14px 0;padding-left:20px;color:var(--on-surface-variant);font-size:.9375rem}
+.modal ul{margin:14px 0;padding-left:20px;color:var(--on-surface-variant);font-size:.91rem}
 .modal li{margin-bottom:8px}
 .modal li b{color:var(--on-surface)}
-.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 
-/* ---------- footer ---------- */
+/* ---------- footer (Dark AirSilo bar) ---------- */
 .foot{
-  margin-top:56px;padding:28px 0 40px;text-align:center;
-  border-top:1px solid var(--outline-variant);
-  color:var(--on-surface-variant);font-size:.8125rem;
+  margin-top:48px;padding:30px 20px calc(38px + env(safe-area-inset-bottom));text-align:center;
+  background:#060908;border-top:1px solid var(--outline-variant);
+  color:var(--on-surface-variant);font-size:.84rem;
 }
-.foot a{color:var(--primary);text-decoration:none;font-weight:700;border-radius:var(--r-xs)}
-.foot a:hover{text-decoration:underline}
+.foot .foot-line{margin-bottom:14px}
+.foot a{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--primary);text-decoration:none;font-weight:600;
+  padding:8px 18px;border-radius:var(--r-full);border:1px solid var(--outline-strong);
+  transition:all var(--t-short) var(--ease-emph);
+}
+.foot a:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateY(-2px)}
+.foot a .ms{font-size:17px}
 .foot .dot{opacity:.5;margin:0 8px}
 
 /* ---------- toast ---------- */
@@ -367,7 +487,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   position:fixed;left:50%;bottom:26px;z-index:250;
   transform:translate(-50%,24px);opacity:0;pointer-events:none;
   padding:11px 22px;border-radius:var(--r-full);
-  background:var(--surface-container-highest);border:1px solid var(--outline-variant);
+  background:var(--surface-container-highest);border:1px solid var(--outline-strong);
   color:var(--on-surface);font-size:.875rem;font-weight:600;
   box-shadow:var(--shadow-5);max-width:calc(100vw - 32px);text-align:center;
   transition:transform var(--t-med) var(--ease-emph),opacity var(--t-med) var(--ease-emph);
@@ -384,11 +504,10 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   .dropzone:hover,.card:not(.no-hover):hover{transform:none}
 }
 @media (max-width:520px){
-  .hero{padding:30px 0 20px}
+  .hero{padding:28px 0 20px}
   .card{padding:18px}
   .hnd{width:18px;height:18px}
   .preview-box{min-height:150px;padding:10px}
-  .brand-by{display:none}
 }
 </style>
 </head>
@@ -401,51 +520,35 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   <div class="wrap topbar-inner">
 
     <!-- brand cluster: logo + CropFlow + by AirSilo -->
-    <a class="brand" href="https://airsilo.pages.dev" aria-label="CropFlow by AirSilo — go to AirSilo home">
+    <a class="brand" href="https://airsilo.space" aria-label="CropFlow by AirSilo — go to AirSilo home">
       <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+        <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
           <defs>
-            <linearGradient id="cf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#C4B5FD"/>
-              <stop offset="0.5" stop-color="#6EE7B7"/>
-              <stop offset="1" stop-color="#FBCFE8"/>
-            </linearGradient>
-            <linearGradient id="cfInk" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#0B0A0F"/>
-              <stop offset="1" stop-color="#1A1530"/>
+            <linearGradient id="cropflow-logo-grad" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8" />
+              <stop offset="0.55" stop-color="#F472B6" />
+              <stop offset="1" stop-color="#FBBF24" />
             </linearGradient>
           </defs>
-          <rect width="64" height="64" rx="16" fill="url(#cf)"/>
-          <path d="M22 42 C 28 42, 28 32, 34 32 S 42 38, 42 32"
-                fill="none" stroke="#6EE7B7" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
-          <path d="M22 38 C 28 38, 28 26, 34 26 S 42 32, 42 26"
-                fill="none" stroke="#6EE7B7" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M20 24 V20 H24" fill="none" stroke="url(#cfInk)" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M44 24 V20 H40" fill="none" stroke="url(#cfInk)" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M20 40 V44 H24" fill="none" stroke="url(#cfInk)" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M44 40 V44 H40" fill="none" stroke="url(#cfInk)" stroke-width="2.4"
-                stroke-linecap="round" stroke-linejoin="round"/>
-          <g transform="translate(32 32) rotate(-45) scale(0.45) translate(-32 -29)">
-            <path d="M32 12 C 34.5 12, 36 13.8, 36 16 V 20 H 28 V 16 C 28 13.8, 29.5 12, 32 12 Z" fill="url(#cfInk)"/>
-            <rect x="27" y="20" width="10" height="2.4" rx="1.2" fill="#6EE7B7"/>
-            <rect x="29" y="22.4" width="6" height="18" rx="1.6" fill="url(#cfInk)"/>
-            <rect x="30.2" y="23.6" width="1.2" height="16" rx="0.6" fill="#6EE7B7" opacity="0.55"/>
-            <path d="M30.6 40.4 L 32 46 L 33.4 40.4 Z" fill="#6EE7B7"/>
-          </g>
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M10.5 5.5C11.6 5.5 12.5 6.4 12.5 7.5V23.5H28.5C29.6 23.5 30.5 24.4 30.5 25.5C30.5 26.6 29.6 27.5 28.5 27.5H27.5V28.5C27.5 29.6 26.6 30.5 25.5 30.5C24.4 30.5 23.5 29.6 23.5 28.5V27.5H11C9.62 27.5 8.5 26.38 8.5 25V12.5H7.5C6.4 12.5 5.5 11.6 5.5 10.5C5.5 9.4 6.4 8.5 7.5 8.5H8.5V7.5C8.5 6.4 9.4 5.5 10.5 5.5ZM25.5 8.5H15.5V12.5H23.5V20.5H27.5V10.5C27.5 9.4 26.6 8.5 25.5 8.5Z"
+            fill="url(#cropflow-logo-grad)"
+          />
         </svg>
       </span>
       <span class="brand-text">
         <span class="brand-name">CropFlow</span>
-        <span class="brand-by">by <b>AirSilo</b></span>
+        <span class="brand-by">by AirSilo</span>
       </span>
     </a>
 
-    <button class="icon-btn" id="infoBtn" aria-label="About CropFlow" aria-haspopup="dialog">
+    <span class="hdr-divider" aria-hidden="true"></span>
+    <span class="hdr-tool"><span class="ms">crop</span><span>Resize · Crop · Compress</span></span>
+    <span class="hdr-spacer"></span>
+
+    <button class="icon-btn" id="infoBtn" type="button" aria-label="About CropFlow" aria-haspopup="dialog">
       <span class="ms" aria-hidden="true">info</span>
     </button>
   </div>
@@ -454,21 +557,27 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 <main class="wrap">
 
   <section class="hero">
-    <h1>Resize. Crop. Compress.</h1>
-    <p class="lede">Change resolution, crop to any shape — square, circle, passport, signature — and squeeze files down to the exact KB limit government portals demand. Everything happens inside your browser.</p>
     <div class="privacy-badge">
       <span class="ms ms-fill" aria-hidden="true">shield</span>
       100% offline · Files never leave your device
     </div>
+    <h1>Resize. Crop. Compress.</h1>
+    <p class="lede">Change resolution, rotate or straighten, crop to any shape — square, circle, passport, signature — and compress right down to the exact KB limit portals demand.</p>
   </section>
 
   <!-- ============ DROPZONE ============ -->
   <section id="dropSec">
     <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Attach an image file">
-      <span class="ms dz-icon" aria-hidden="true">add_photo_alternate</span>
+      <span class="dz-icon-wrap"><span class="ms dz-icon" aria-hidden="true">add_photo_alternate</span></span>
       <h2>Drop an image here</h2>
-      <p>or click to browse · JPG · PNG · WebP · GIF · BMP</p>
+      <p>or click to browse, or press <b>Ctrl+V</b> to paste · JPG · PNG · WebP · GIF · BMP</p>
       <span class="btn btn-filled"><span class="ms" aria-hidden="true">upload</span> Choose image</span>
+      <div class="quick-strip" aria-hidden="true">
+        <span class="quick-pill">Rotate & Straighten</span>
+        <span class="quick-pill">KB Target Compression</span>
+        <span class="quick-pill">Circle / Rounded Cutout</span>
+        <span class="quick-pill">Passport & Signature Presets</span>
+      </div>
     </div>
     <input type="file" id="fileInput" accept="image/*" hidden>
   </section>
@@ -477,8 +586,14 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   <section id="editorSec" hidden>
 
     <div class="toolbar">
-      <button class="btn btn-outlined" id="newBtn" type="button">
-        <span class="ms" aria-hidden="true">add_photo_alternate</span> New image
+      <button class="btn btn-outlined btn-sm" id="newBtn" type="button">
+        <span class="ms" aria-hidden="true">add_photo_alternate</span> Change image
+      </button>
+      <button class="btn btn-outlined btn-sm" id="resetAllBtn" type="button">
+        <span class="ms" aria-hidden="true">restart_alt</span> Reset edits
+      </button>
+      <button class="btn btn-outlined btn-sm" id="clearFileBtn" type="button">
+        <span class="ms" aria-hidden="true">close</span> Close
       </button>
       <span class="file-name" id="fileName"></span>
     </div>
@@ -488,15 +603,37 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       <!-- STAGE -->
       <div class="card no-hover stage-card">
         <div class="card-head">
-          <h2><span class="ms" aria-hidden="true">crop</span> Crop area</h2>
-          <span class="hint">Drag inside to move · pull the handles to resize</span>
+          <h2><span class="ms" aria-hidden="true">crop</span> Crop & Orient</h2>
+          <span class="hint">Drag inside to move · arrows to nudge · handles to resize</span>
+        </div>
+
+        <!-- Transform strip -->
+        <div class="xform-bar">
+          <button class="btn btn-outlined btn-sm" id="rotLBtn" type="button" title="Rotate 90° left">
+            <span class="ms" aria-hidden="true">rotate_left</span> 90°
+          </button>
+          <button class="btn btn-outlined btn-sm" id="rotRBtn" type="button" title="Rotate 90° right">
+            <span class="ms" aria-hidden="true">rotate_right</span> 90°
+          </button>
+          <button class="btn btn-outlined btn-sm" id="flipHBtn" type="button" aria-pressed="false" title="Flip horizontally">
+            <span class="ms" aria-hidden="true">flip</span> Flip H
+          </button>
+          <button class="btn btn-outlined btn-sm" id="flipVBtn" type="button" aria-pressed="false" title="Flip vertically">
+            <span class="ms" aria-hidden="true">swap_vert</span> Flip V
+          </button>
+          <div class="tilt-wrap">
+            <span>Tilt</span>
+            <input type="range" id="tiltRange" min="-45" max="45" step="1" value="0" aria-label="Straighten angle in degrees">
+            <b id="tiltVal">0°</b>
+          </div>
         </div>
 
         <div class="stage-wrap" id="stageWrap">
           <div class="stage" id="stage">
-            <img id="stageImg" alt="Image being edited" draggable="false">
-            <div class="cropbox" id="cropbox" tabindex="0" role="application" aria-label="Crop selection. Use the handles to resize.">
+            <canvas id="stageCanvas" aria-label="Image preview"></canvas>
+            <div class="cropbox" id="cropbox" tabindex="0" role="application" aria-label="Crop selection. Drag or use arrow keys to move, handles to resize.">
               <div class="gl" aria-hidden="true"></div>
+              <span class="crop-badge" id="cropBadge">0 × 0 px</span>
               <div class="hnd" data-dir="nw"></div>
               <div class="hnd" data-dir="n"></div>
               <div class="hnd" data-dir="ne"></div>
@@ -518,6 +655,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
           <button class="chip" type="button" data-asp="9:16" aria-pressed="false">9:16</button>
           <button class="chip" type="button" data-asp="3:2" aria-pressed="false">3:2</button>
           <button class="chip" type="button" data-asp="2:3" aria-pressed="false">2:3</button>
+          <button class="chip" type="button" data-asp="center" aria-pressed="false">Center</button>
           <button class="chip" type="button" data-asp="reset" aria-pressed="false">Select all</button>
         </div>
       </div>
@@ -526,6 +664,19 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       <div class="card no-hover controls-card">
         <div class="card-head">
           <h2><span class="ms" aria-hidden="true">tune</span> Settings</h2>
+        </div>
+
+        <!-- Presets first for fast portal workflows -->
+        <div class="group">
+          <div class="group-title"><span>One-tap presets</span></div>
+          <div class="chips" id="presetChips" style="margin-top:0" role="group" aria-label="Quick presets">
+            <button class="chip" type="button" data-preset="passport">Passport 200×230</button>
+            <button class="chip" type="button" data-preset="sig">Signature 140×60</button>
+            <button class="chip" type="button" data-preset="avatar">Circle 512px PNG</button>
+            <button class="chip" type="button" data-preset="ig">Square 1080</button>
+            <button class="chip" type="button" data-preset="yt">1280×720</button>
+            <button class="chip" type="button" data-preset="thumb">100×100</button>
+          </div>
         </div>
 
         <!-- Resize -->
@@ -547,15 +698,15 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
               <input class="inp" id="hIn" type="number" min="1" max="20000" inputmode="numeric" aria-label="Output height in pixels">
             </label>
           </div>
+          <div class="hint warn" id="upscaleWarn" hidden style="margin-top:8px">Output is larger than crop — may soften details.</div>
           <div class="chips" id="sizeChips" role="group" aria-label="Size presets">
-            <button class="chip" type="button" data-size="crop">Crop size</button>
+            <button class="chip" type="button" data-size="crop">Match crop</button>
             <button class="chip" type="button" data-long="2000">2000 px</button>
             <button class="chip" type="button" data-long="1280">1280 px</button>
             <button class="chip" type="button" data-long="800">800 px</button>
             <button class="chip" type="button" data-long="512">512 px</button>
-            <button class="chip" type="button" data-long="300">300 px</button>
-            <button class="chip" type="button" data-scale="0.5">50 %</button>
-            <button class="chip" type="button" data-scale="0.25">25 %</button>
+            <button class="chip" type="button" data-scale="0.5">50%</button>
+            <button class="chip" type="button" data-scale="0.25">25%</button>
           </div>
         </div>
 
@@ -563,13 +714,17 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
         <div class="group">
           <div class="group-title"><span>Shape</span></div>
           <div class="seg" id="shapeSeg" role="group" aria-label="Output shape">
-            <button type="button" data-v="rect" aria-pressed="true"><span class="ms" aria-hidden="true">crop_square</span>Rectangle</button>
+            <button type="button" data-v="rect" aria-pressed="true"><span class="ms" aria-hidden="true">crop_square</span>Rect</button>
             <button type="button" data-v="rounded" aria-pressed="false"><span class="ms" aria-hidden="true">rounded_corner</span>Rounded</button>
             <button type="button" data-v="circle" aria-pressed="false"><span class="ms" aria-hidden="true">circle</span>Circle</button>
           </div>
           <div id="radiusWrap" hidden>
             <div class="range-row"><span>Corner radius</span><b id="radiusVal">14%</b></div>
             <input type="range" id="radiusRange" min="1" max="50" value="14" aria-label="Corner radius percentage">
+          </div>
+          <div class="alpha-tip" id="alphaTip" hidden>
+            <span>JPEG fills corners solid. Want transparent corners?</span>
+            <button class="btn btn-tonal btn-sm" id="switchPngBtn" type="button">Use PNG</button>
           </div>
         </div>
 
@@ -588,13 +743,16 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
           <div class="bg-row" id="bgRow">
             <span>Background</span>
             <input type="color" id="bgColor" value="#ffffff" aria-label="Background colour for JPEG">
-            <span class="hint">JPEG has no transparency</span>
+            <button class="bg-swatch" type="button" data-bg="#ffffff" style="background:#ffffff" title="White background" aria-label="White background"></button>
+            <button class="bg-swatch" type="button" data-bg="#070b09" style="background:#070b09" title="Dark background" aria-label="Dark background"></button>
+            <button class="bg-swatch" type="button" data-bg="#000000" style="background:#000000" title="Black background" aria-label="Black background"></button>
+            <span class="hint">JPEG fill</span>
           </div>
         </div>
 
         <!-- Compress -->
         <div class="group">
-          <div class="group-title"><span>Compress for portals</span></div>
+          <div class="group-title"><span>Compress to target KB</span></div>
           <label class="switch" for="targetOn">
             <input type="checkbox" id="targetOn">
             <span class="track" aria-hidden="true"></span>
@@ -616,24 +774,13 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
           </div>
         </div>
 
-        <!-- Presets -->
-        <div class="group">
-          <div class="group-title"><span>Quick presets</span></div>
-          <div class="chips" id="presetChips" role="group" aria-label="Government form presets">
-            <button class="chip" type="button" data-preset="passport">Passport 200×230</button>
-            <button class="chip" type="button" data-preset="sig">Signature 140×60</button>
-            <button class="chip" type="button" data-preset="avatar">Circle avatar 512</button>
-            <button class="chip" type="button" data-preset="thumb">Thumbnail 100×100</button>
-          </div>
-        </div>
-
       </div>
     </div>
 
     <!-- RESULT -->
     <div class="card result-card">
       <div class="card-head">
-        <h2><span class="ms" aria-hidden="true">download_done</span> Output</h2>
+        <h2><span class="ms" aria-hidden="true">download_done</span> Output Preview</h2>
         <span class="hint" id="busyHint" hidden><span class="spinner"></span> Encoding…</span>
       </div>
       <div class="result-body">
@@ -643,10 +790,17 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
         <div>
           <div class="kv"><span>Dimensions</span><b id="mDims">—</b></div>
           <div class="kv"><span>File size</span><b id="mSize">—</b></div>
+          <div class="kv"><span>Savings</span><b id="mSave">—</b></div>
           <div class="kv"><span>Format</span><b id="mFmt">—</b></div>
-          <div class="kv"><span>Detail</span><b id="mNote">—</b></div>
+          <div class="kv"><span>Status</span><b id="mNote">—</b></div>
+
+          <div class="out-name-row">
+            <input class="inp" id="outNameIn" type="text" value="image-cropflow" spellcheck="false" autocomplete="off" aria-label="Download filename">
+            <span class="out-ext" id="outExt">.jpg</span>
+          </div>
+
           <div class="result-actions">
-            <button class="btn btn-filled" id="dlBtn" type="button" disabled>
+            <button class="btn btn-filled" id="dlBtn" type="button" disabled style="flex:1 1 160px">
               <span class="ms" aria-hidden="true">download</span> Download
             </button>
             <button class="btn btn-outlined" id="copyBtn" type="button" disabled>
@@ -659,13 +813,14 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
   </section>
 
-  <footer class="foot">
-    Made by AirSilo <span class="dot">·</span> 100% offline <span class="dot">·</span> No tracking
-    <br><br>
-    <a href="https://airsilo.pages.dev">← Back to AirSilo</a>
-  </footer>
-
 </main>
+
+<footer class="foot">
+  <div class="foot-line">
+    Made by AirSilo <span class="dot">·</span> 100% offline <span class="dot">·</span> No tracking
+  </div>
+  <a href="https://airsilo.space"><span class="ms" aria-hidden="true">arrow_back</span>Back to AirSilo</a>
+</footer>
 
 <!-- ============ MODAL ============ -->
 <div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
@@ -676,15 +831,15 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
         <span class="ms" aria-hidden="true">close</span>
       </button>
     </div>
-    <p>CropFlow is an offline image resizer, cropper and compressor that never touches a server. Your image is decoded, edited and re-encoded entirely inside this browser tab.</p>
+    <p>CropFlow is an offline image resizer, rotator, cropper, and compressor that never touches a server. Your image is decoded, edited, and re-encoded entirely inside this browser tab.</p>
     <ul>
-      <li><b>Resize</b> — set an exact pixel width and height, lock the aspect ratio, or pick a quick preset.</li>
-      <li><b>Crop</b> — drag the box, pull any of the eight handles, or lock a ratio like 1:1 or 16:9.</li>
-      <li><b>Shapes</b> — rectangular, rounded corners, or a perfect circle cut-out.</li>
-      <li><b>Compress</b> — switch on “Limit file size” and CropFlow binary-searches JPEG/WebP quality (and image scale, for PNG) until it fits your KB budget.</li>
-      <li><b>Portals</b> — one-tap presets for passport photos, signatures and thumbnails.</li>
+      <li><b>Rotate & Straighten</b> — rotate 90° left/right, flip horizontally/vertically, or fine-tune tilt (-45° to +45°).</li>
+      <li><b>Crop & Ratio Lock</b> — drag the crop box, nudge with arrow keys (+ Shift for larger steps), or lock ratios like 1:1 and 16:9.</li>
+      <li><b>Resize & Shapes</b> — exact pixel dimensions, quick presets, plus rectangular, rounded, or circle cutouts.</li>
+      <li><b>Target KB Compression</b> — enable “Limit file size” and CropFlow binary-searches quality (or downscales PNG) until it fits your portal budget.</li>
+      <li><b>Custom Output Name</b> — rename your export directly before downloading for government/portal uploads.</li>
     </ul>
-    <p style="margin-bottom:0"><b style="color:var(--secondary)">Privacy:</b> no uploads, no analytics, no network calls. Close the tab and everything is gone.</p>
+    <p style="margin-bottom:0"><b style="color:var(--primary)">Privacy:</b> no uploads, no analytics, no network calls. Close the tab and everything disappears.</p>
   </div>
 </div>
 
@@ -699,64 +854,89 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   ============================================================ */
   var $ = function (s) { return document.querySelector(s); };
 
-  var dropSec    = $('#dropSec');
-  var editorSec  = $('#editorSec');
-  var dropzone   = $('#dropzone');
-  var fileInput  = $('#fileInput');
-  var newBtn     = $('#newBtn');
-  var fileNameEl = $('#fileName');
+  var dropSec      = $('#dropSec');
+  var editorSec    = $('#editorSec');
+  var dropzone     = $('#dropzone');
+  var fileInput    = $('#fileInput');
+  var newBtn       = $('#newBtn');
+  var resetAllBtn  = $('#resetAllBtn');
+  var clearFileBtn = $('#clearFileBtn');
+  var fileNameEl   = $('#fileName');
 
-  var stageWrap  = $('#stageWrap');
-  var stage      = $('#stage');
-  var stageImg   = $('#stageImg');
-  var cropbox    = $('#cropbox');
+  var rotLBtn      = $('#rotLBtn');
+  var rotRBtn      = $('#rotRBtn');
+  var flipHBtn     = $('#flipHBtn');
+  var flipVBtn     = $('#flipVBtn');
+  var tiltRange    = $('#tiltRange');
+  var tiltVal      = $('#tiltVal');
 
-  var wIn        = $('#wIn');
-  var hIn        = $('#hIn');
-  var lockBtn    = $('#lockBtn');
-  var lockIcon   = $('#lockIcon');
-  var cropHint   = $('#cropHint');
-  var sizeChips  = $('#sizeChips');
-  var aspectChips= $('#aspectChips');
+  var stageWrap    = $('#stageWrap');
+  var stage        = $('#stage');
+  var stageCanvas  = $('#stageCanvas');
+  var cropbox      = $('#cropbox');
+  var cropBadge    = $('#cropBadge');
 
-  var shapeSeg   = $('#shapeSeg');
-  var radiusWrap = $('#radiusWrap');
-  var radiusRange= $('#radiusRange');
-  var radiusVal  = $('#radiusVal');
+  var wIn          = $('#wIn');
+  var hIn          = $('#hIn');
+  var lockBtn      = $('#lockBtn');
+  var lockIcon     = $('#lockIcon');
+  var cropHint     = $('#cropHint');
+  var upscaleWarn  = $('#upscaleWarn');
+  var sizeChips    = $('#sizeChips');
+  var aspectChips  = $('#aspectChips');
 
-  var fmtSeg     = $('#fmtSeg');
-  var qualityWrap= $('#qualityWrap');
-  var qRange     = $('#qRange');
-  var qVal       = $('#qVal');
-  var bgColor    = $('#bgColor');
+  var shapeSeg     = $('#shapeSeg');
+  var radiusWrap   = $('#radiusWrap');
+  var radiusRange  = $('#radiusRange');
+  var radiusVal    = $('#radiusVal');
+  var alphaTip     = $('#alphaTip');
+  var switchPngBtn = $('#switchPngBtn');
 
-  var targetOn   = $('#targetOn');
-  var targetWrap = $('#targetWrap');
-  var targetIn   = $('#targetIn');
-  var targetChips= $('#targetChips');
-  var presetChips= $('#presetChips');
+  var fmtSeg       = $('#fmtSeg');
+  var qualityWrap  = $('#qualityWrap');
+  var qRange       = $('#qRange');
+  var qVal         = $('#qVal');
+  var bgColor      = $('#bgColor');
+  var bgRow        = $('#bgRow');
 
-  var prevCanvas = $('#prevCanvas');
-  var mDims      = $('#mDims');
-  var mSize      = $('#mSize');
-  var mFmt       = $('#mFmt');
-  var mNote      = $('#mNote');
-  var busyHint   = $('#busyHint');
-  var dlBtn      = $('#dlBtn');
-  var copyBtn    = $('#copyBtn');
+  var targetOn     = $('#targetOn');
+  var targetWrap   = $('#targetWrap');
+  var targetIn     = $('#targetIn');
+  var targetChips  = $('#targetChips');
+  var presetChips  = $('#presetChips');
 
-  var infoBtn    = $('#infoBtn');
-  var scrim      = $('#scrim');
-  var closeModal = $('#closeModal');
-  var toastEl    = $('#toast');
+  var prevCanvas   = $('#prevCanvas');
+  var mDims        = $('#mDims');
+  var mSize        = $('#mSize');
+  var mSave        = $('#mSave');
+  var mFmt         = $('#mFmt');
+  var mNote        = $('#mNote');
+  var busyHint     = $('#busyHint');
+  var outNameIn    = $('#outNameIn');
+  var outExtEl     = $('#outExt');
+  var dlBtn        = $('#dlBtn');
+  var copyBtn      = $('#copyBtn');
+
+  var infoBtn      = $('#infoBtn');
+  var scrim        = $('#scrim');
+  var closeModal   = $('#closeModal');
+  var toastEl      = $('#toast');
 
   /* ============================================================
      STATE
   ============================================================ */
   var state = {
-    img: null,
+    rawImg: null,
+    workCanvas: null,
+    workW: 0,
+    workH: 0,
     url: null,
     fileName: 'image',
+    origSize: 0,
+    rotDeg: 0,
+    straightenDeg: 0,
+    flipH: false,
+    flipV: false,
     crop: { x: 0, y: 0, w: 1, h: 1 },
     aspect: null,
     aspectKey: 'free',
@@ -770,7 +950,8 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     quality: 0.85,
     targetKB: 0,
     bg: '#FFFFFF',
-    blob: null
+    blob: null,
+    customOutName: false
   };
 
   var MIN = 0.03;
@@ -797,7 +978,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
   }
 
   function setSeg(seg, value) {
@@ -808,17 +989,17 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   }
 
   function cropAspectRatio() {
-    if (!state.img) return 1;
-    var pw = state.crop.w * state.img.naturalWidth;
-    var ph = state.crop.h * state.img.naturalHeight;
+    if (!state.workW || !state.workH) return 1;
+    var pw = state.crop.w * state.workW;
+    var ph = state.crop.h * state.workH;
     return ph > 0 ? pw / ph : 1;
   }
 
   function cropPixels() {
-    if (!state.img) return { w: 1, h: 1 };
+    if (!state.workW || !state.workH) return { w: 1, h: 1 };
     return {
-      w: Math.max(1, Math.round(state.crop.w * state.img.naturalWidth)),
-      h: Math.max(1, Math.round(state.crop.h * state.img.naturalHeight))
+      w: Math.max(1, Math.round(state.crop.w * state.workW)),
+      h: Math.max(1, Math.round(state.crop.h * state.workH))
     };
   }
 
@@ -828,6 +1009,77 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     l = clamp(l, 0, Math.max(0, 1 - w));
     t = clamp(t, 0, Math.max(0, 1 - h));
     return { x: l, y: t, w: w, h: h };
+  }
+
+  function syncAlphaTip() {
+    var needsAlpha = state.shape === 'circle' || state.shape === 'rounded';
+    alphaTip.hidden = !(needsAlpha && state.format === 'image/jpeg');
+  }
+
+  function syncFormatUI() {
+    var lossy = state.format !== 'image/png';
+    qualityWrap.hidden = !lossy;
+    bgRow.style.display = state.format === 'image/jpeg' ? '' : 'none';
+    outExtEl.textContent = '.' + extFor(state.format);
+    syncAlphaTip();
+  }
+
+  /* ============================================================
+     TRANSFORM PIPELINE (ROTATE / FLIP / STRAIGHTEN)
+  ============================================================ */
+  function rebuildWorkCanvas() {
+    if (!state.rawImg) return;
+    var img = state.rawImg;
+    var nw = img.naturalWidth;
+    var nh = img.naturalHeight;
+    if (!nw || !nh) return;
+
+    var cw, ch;
+    var rad = (state.rotDeg + state.straightenDeg) * Math.PI / 180;
+    if (state.straightenDeg === 0) {
+      var swap = (Math.abs(state.rotDeg) % 180) === 90;
+      cw = swap ? nh : nw;
+      ch = swap ? nw : nh;
+    } else {
+      var cos = Math.abs(Math.cos(rad));
+      var sin = Math.abs(Math.sin(rad));
+      cw = Math.max(1, Math.round(nw * cos + nh * sin));
+      ch = Math.max(1, Math.round(nw * sin + nh * cos));
+    }
+
+    var wc = state.workCanvas || document.createElement('canvas');
+    wc.width = cw;
+    wc.height = ch;
+    var ctx = wc.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, cw, ch);
+
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.scale(state.flipH ? -1 : 1, state.flipV ? -1 : 1);
+    ctx.rotate(rad);
+    ctx.drawImage(img, -nw / 2, -nh / 2, nw, nh);
+    ctx.restore();
+
+    state.workCanvas = wc;
+    state.workW = cw;
+    state.workH = ch;
+
+    flipHBtn.setAttribute('aria-pressed', String(state.flipH));
+    flipVBtn.setAttribute('aria-pressed', String(state.flipV));
+    tiltRange.value = String(state.straightenDeg);
+    tiltVal.textContent = (state.straightenDeg > 0 ? '+' : '') + state.straightenDeg + '°';
+
+    fitStage();
+    if (state.aspect) {
+      var nAsp = state.aspect * state.workH / state.workW;
+      var w = 1, h = w / nAsp;
+      if (h > 1) { h = 1; w = h * nAsp; }
+      state.crop = fitRect((1 - w) / 2, (1 - h) / 2, w, h);
+    }
+    layoutCropbox();
+    onCropChanged();
   }
 
   /* ============================================================
@@ -842,13 +1094,22 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
     var url = URL.createObjectURL(file);
     var prev = state.url;
+    var loader = new Image();
 
-    stageImg.onload = function () {
+    loader.onload = function () {
       if (prev) { try { URL.revokeObjectURL(prev); } catch (e) {} }
 
       state.url = url;
-      state.img = stageImg;
+      state.rawImg = loader;
+      state.origSize = file.size || 0;
       state.fileName = (file.name || 'image').replace(/\.[^.]+$/, '') || 'image';
+      state.customOutName = false;
+      outNameIn.value = state.fileName + '-cropflow';
+
+      state.rotDeg = 0;
+      state.straightenDeg = 0;
+      state.flipH = false;
+      state.flipV = false;
       state.crop = { x: 0, y: 0, w: 1, h: 1 };
       state.aspect = null;
       state.aspectKey = 'free';
@@ -856,36 +1117,35 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
       dropSec.hidden = true;
       editorSec.hidden = false;
-      fileNameEl.textContent = (file.name || 'image') + '  ·  ' +
-        stageImg.naturalWidth + '×' + stageImg.naturalHeight + ' px';
+      fileNameEl.textContent = (file.name || 'image') + ' · ' +
+        loader.naturalWidth + '×' + loader.naturalHeight + ' px · ' + fmtBytes(state.origSize);
 
       updateAspectChips();
-      fitStage();
-      layoutCropbox();
-      onCropChanged();
+      syncFormatUI();
+      rebuildWorkCanvas();
       setBusy(true);
       scheduleRender();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    stageImg.onerror = function () {
+    loader.onerror = function () {
       try { URL.revokeObjectURL(url); } catch (e) {}
       toast('Could not read that image');
     };
 
-    stageImg.src = url;
+    loader.src = url;
   }
 
   /* ============================================================
      STAGE SIZING
   ============================================================ */
   function fitStage() {
-    if (!state.img || !state.img.naturalWidth) return;
-    var nw = state.img.naturalWidth;
-    var nh = state.img.naturalHeight;
+    if (!state.workCanvas || !state.workW) return;
+    var nw = state.workW;
+    var nh = state.workH;
 
     var availW = Math.max(140, stageWrap.clientWidth - 12);
-    var availH = Math.max(180, Math.min(window.innerHeight * 0.58, 640));
+    var availH = Math.max(180, Math.min(window.innerHeight * 0.56, 620));
 
     var s = Math.min(availW / nw, availH / nh, 4);
     var w = Math.max(48, Math.round(nw * s));
@@ -893,8 +1153,13 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
     stage.style.width = w + 'px';
     stage.style.height = h + 'px';
-    stageImg.style.width = w + 'px';
-    stageImg.style.height = h + 'px';
+    stageCanvas.width = w;
+    stageCanvas.height = h;
+    var sctx = stageCanvas.getContext('2d');
+    sctx.imageSmoothingEnabled = true;
+    sctx.imageSmoothingQuality = 'high';
+    sctx.clearRect(0, 0, w, h);
+    sctx.drawImage(state.workCanvas, 0, 0, w, h);
   }
 
   function layoutCropbox() {
@@ -910,7 +1175,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   ============================================================ */
   function attachDrag(el, mode) {
     el.addEventListener('pointerdown', function (e) {
-      if (!state.img) return;
+      if (!state.workCanvas) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
 
       e.preventDefault();
@@ -925,8 +1190,8 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       var sy = e.clientY;
       var c0 = { x: state.crop.x, y: state.crop.y, w: state.crop.w, h: state.crop.h };
 
-      var nwv = state.img.naturalWidth;
-      var nhv = state.img.naturalHeight;
+      var nwv = state.workW;
+      var nhv = state.workH;
       var nAsp = state.aspect ? (state.aspect * nhv / nwv) : null;
 
       function onMove(ev) {
@@ -1029,6 +1294,11 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   /* ============================================================
      CROP CHANGED
   ============================================================ */
+  function updateUpscaleWarning() {
+    var p = cropPixels();
+    upscaleWarn.hidden = !(state.outW > p.w || state.outH > p.h);
+  }
+
   function onCropChanged() {
     var p = cropPixels();
     if (!state.sizeLocked) {
@@ -1036,7 +1306,9 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       state.outH = p.h;
     }
     syncSizeInputs();
+    cropBadge.textContent = p.w + ' × ' + p.h + ' px';
     cropHint.innerHTML = 'crop <b>' + p.w + '×' + p.h + '</b> px';
+    updateUpscaleWarning();
     scheduleRender();
   }
 
@@ -1046,15 +1318,46 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   }
 
   /* ============================================================
+     TRANSFORMS WIRING
+  ============================================================ */
+  rotLBtn.addEventListener('click', function () {
+    if (!state.rawImg) return;
+    state.rotDeg = (state.rotDeg + 270) % 360;
+    state.sizeLocked = false;
+    rebuildWorkCanvas();
+  });
+  rotRBtn.addEventListener('click', function () {
+    if (!state.rawImg) return;
+    state.rotDeg = (state.rotDeg + 90) % 360;
+    state.sizeLocked = false;
+    rebuildWorkCanvas();
+  });
+  flipHBtn.addEventListener('click', function () {
+    if (!state.rawImg) return;
+    state.flipH = !state.flipH;
+    rebuildWorkCanvas();
+  });
+  flipVBtn.addEventListener('click', function () {
+    if (!state.rawImg) return;
+    state.flipV = !state.flipV;
+    rebuildWorkCanvas();
+  });
+  tiltRange.addEventListener('input', function () {
+    if (!state.rawImg) return;
+    state.straightenDeg = parseInt(tiltRange.value, 10) || 0;
+    rebuildWorkCanvas();
+  });
+
+  /* ============================================================
      ASPECT
   ============================================================ */
   function setAspect(ratio, key) {
     state.aspect = ratio;
     state.aspectKey = key || 'custom';
 
-    if (ratio && state.img) {
-      var nw = state.img.naturalWidth;
-      var nh = state.img.naturalHeight;
+    if (ratio && state.workCanvas) {
+      var nw = state.workW;
+      var nh = state.workH;
       var nAsp = ratio * nh / nw;
 
       var w = 1;
@@ -1081,13 +1384,22 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
   aspectChips.addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-asp]');
-    if (!btn || !state.img) return;
+    if (!btn || !state.workCanvas) return;
     var v = btn.getAttribute('data-asp');
+
+    if (v === 'center') {
+      state.crop.x = clamp((1 - state.crop.w) / 2, 0, 1);
+      state.crop.y = clamp((1 - state.crop.h) / 2, 0, 1);
+      layoutCropbox();
+      onCropChanged();
+      toast('Crop centered');
+      return;
+    }
 
     if (v === 'reset') {
       state.crop = { x: 0, y: 0, w: 1, h: 1 };
       if (state.aspect) {
-        var nw = state.img.naturalWidth, nh = state.img.naturalHeight;
+        var nw = state.workW, nh = state.workH;
         var nAsp = state.aspect * nh / nw;
         var w = 1, h = w / nAsp;
         if (h > 1) { h = 1; w = h * nAsp; }
@@ -1102,6 +1414,19 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     else setAspect(ASPECTS[v], v);
   });
 
+  cropbox.addEventListener('dblclick', function () {
+    if (!state.workCanvas) return;
+    state.crop = { x: 0, y: 0, w: 1, h: 1 };
+    if (state.aspect) {
+      var nAsp = state.aspect * state.workH / state.workW;
+      var w = 1, h = w / nAsp;
+      if (h > 1) { h = 1; w = h * nAsp; }
+      state.crop = fitRect((1 - w) / 2, (1 - h) / 2, w, h);
+    }
+    layoutCropbox();
+    onCropChanged();
+  });
+
   /* ============================================================
      SIZE INPUTS
   ============================================================ */
@@ -1114,6 +1439,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       state.outH = clamp(Math.round(v / cr), 1, 20000);
       hIn.value = state.outH;
     }
+    updateUpscaleWarning();
     scheduleRender();
   }
 
@@ -1126,6 +1452,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       state.outW = clamp(Math.round(v * cr), 1, 20000);
       wIn.value = state.outW;
     }
+    updateUpscaleWarning();
     scheduleRender();
   }
 
@@ -1143,17 +1470,18 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     lockBtn.setAttribute('aria-pressed', String(state.lockRatio));
     lockIcon.textContent = state.lockRatio ? 'link' : 'link_off';
     toast(state.lockRatio ? 'Aspect ratio locked' : 'Aspect ratio unlocked');
-    if (state.lockRatio && state.img) {
+    if (state.lockRatio && state.workCanvas) {
       var cr = cropAspectRatio();
       state.outH = clamp(Math.round(state.outW / cr), 1, 20000);
       hIn.value = state.outH;
+      updateUpscaleWarning();
       scheduleRender();
     }
   });
 
   sizeChips.addEventListener('click', function (e) {
     var btn = e.target.closest('button');
-    if (!btn || !state.img) return;
+    if (!btn || !state.workCanvas) return;
 
     if (btn.hasAttribute('data-size')) {
       state.sizeLocked = false;
@@ -1172,6 +1500,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       state.outH = clamp(Math.round(p.h * k), 1, 20000);
       wIn.value = state.outW;
       hIn.value = state.outH;
+      updateUpscaleWarning();
       scheduleRender();
       return;
     }
@@ -1184,6 +1513,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       state.outH = clamp(Math.round(q.h * s), 1, 20000);
       wIn.value = state.outW;
       hIn.value = state.outH;
+      updateUpscaleWarning();
       scheduleRender();
     }
   });
@@ -1197,6 +1527,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     state.shape = btn.getAttribute('data-v');
     setSeg(shapeSeg, state.shape);
     radiusWrap.hidden = state.shape !== 'rounded';
+    syncAlphaTip();
     scheduleRender();
   });
 
@@ -1206,17 +1537,23 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     scheduleRender();
   });
 
+  switchPngBtn.addEventListener('click', function () {
+    state.format = 'image/png';
+    setSeg(fmtSeg, state.format);
+    syncFormatUI();
+    scheduleRender();
+    toast('Switched to PNG for transparency');
+  });
+
   /* ============================================================
-     FORMAT / QUALITY
+     FORMAT / QUALITY / BACKGROUND
   ============================================================ */
   fmtSeg.addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-v]');
     if (!btn) return;
     state.format = btn.getAttribute('data-v');
     setSeg(fmtSeg, state.format);
-    var lossy = state.format !== 'image/png';
-    qualityWrap.hidden = !lossy;
-    bgColor.parentElement.style.display = state.format === 'image/jpeg' ? '' : 'none';
+    syncFormatUI();
     scheduleRender();
   });
 
@@ -1228,6 +1565,15 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
   bgColor.addEventListener('input', function () {
     state.bg = bgColor.value;
+    scheduleRender();
+  });
+
+  bgRow.addEventListener('click', function (e) {
+    var sw = e.target.closest('button[data-bg]');
+    if (!sw) return;
+    var col = sw.getAttribute('data-bg');
+    state.bg = col;
+    bgColor.value = col;
     scheduleRender();
   });
 
@@ -1265,23 +1611,24 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
      PRESETS
   ============================================================ */
   var PRESETS = {
-    passport: { asp: '200:230', w: 200, h: 230, shape: 'rect',   fmt: 'image/jpeg', target: 50 },
-    sig:      { asp: '140:60',  w: 140, h: 60,  shape: 'rect',   fmt: 'image/jpeg', target: 20 },
-    avatar:   { asp: '1:1',     w: 512, h: 512, shape: 'circle', fmt: 'image/png',  target: 0  },
-    thumb:    { asp: '1:1',     w: 100, h: 100, shape: 'rect',   fmt: 'image/jpeg', target: 0  }
+    passport: { asp: '200:230', w: 200,  h: 230, shape: 'rect',   fmt: 'image/jpeg', target: 50 },
+    sig:      { asp: '140:60',  w: 140,  h: 60,  shape: 'rect',   fmt: 'image/jpeg', target: 20 },
+    avatar:   { asp: '1:1',     w: 512,  h: 512, shape: 'circle', fmt: 'image/png',  target: 0  },
+    ig:       { asp: '1:1',     w: 1080, h: 1080,shape: 'rect',   fmt: 'image/jpeg', target: 0  },
+    yt:       { asp: '16:9',    w: 1280, h: 720, shape: 'rect',   fmt: 'image/jpeg', target: 0  },
+    thumb:    { asp: '1:1',     w: 100,  h: 100, shape: 'rect',   fmt: 'image/jpeg', target: 0  }
   };
 
   presetChips.addEventListener('click', function (e) {
     var btn = e.target.closest('button[data-preset]');
     if (!btn) return;
-    if (!state.img) { toast('Load an image first'); return; }
+    if (!state.workCanvas) { toast('Load an image first'); return; }
 
     var p = PRESETS[btn.getAttribute('data-preset')];
     if (!p) return;
 
-    setAspect(ASPECTS[p.asp], p.asp);
-    state.aspectKey = 'custom';
-    updateAspectChips();
+    var ratio = ASPECTS[p.asp] || (p.w / p.h);
+    setAspect(ratio, p.asp in ASPECTS && p.asp !== '200:230' && p.asp !== '140:60' ? p.asp : 'custom');
 
     state.outW = p.w;
     state.outH = p.h;
@@ -1295,8 +1642,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
     state.format = p.fmt;
     setSeg(fmtSeg, p.fmt);
-    qualityWrap.hidden = p.fmt === 'image/png';
-    bgColor.parentElement.style.display = p.fmt === 'image/jpeg' ? '' : 'none';
+    syncFormatUI();
 
     if (p.target > 0) {
       targetOn.checked = true;
@@ -1309,8 +1655,9 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       state.targetKB = 0;
     }
 
+    updateUpscaleWarning();
     scheduleRender();
-    toast('Preset applied');
+    toast('Preset applied · ' + p.w + '×' + p.h);
   });
 
   /* ============================================================
@@ -1332,9 +1679,9 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   }
 
   function buildCanvas() {
-    var img = state.img;
-    var nw = img.naturalWidth;
-    var nh = img.naturalHeight;
+    var src = state.workCanvas;
+    var nw = state.workW;
+    var nh = state.workH;
 
     var sx = state.crop.x * nw;
     var sy = state.crop.y * nh;
@@ -1367,7 +1714,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
       ctx.clip();
     }
 
-    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+    ctx.drawImage(src, sx, sy, sw, sh, 0, 0, outW, outH);
     ctx.restore();
 
     return c;
@@ -1443,7 +1790,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
           var sc = scaleCanvas(canvas, scale);
           return encodeCanvas(sc, type, lossy ? 0.72 : undefined).then(function (b) {
             if (b.size <= targetBytes) {
-              result = { blob: b, note: 'resized to ' + Math.round(scale * 100) + '%' };
+              result = { blob: b, note: 'scaled to ' + Math.round(scale * 100) + '%' };
             }
           });
         });
@@ -1468,7 +1815,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
   function scheduleRender() {
     clearTimeout(renderTimer);
-    renderTimer = setTimeout(renderOutput, 150);
+    renderTimer = setTimeout(renderOutput, 130);
   }
 
   function setBusy(on) {
@@ -1503,7 +1850,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   }
 
   function renderOutput() {
-    if (!state.img || !state.img.naturalWidth) return;
+    if (!state.workCanvas || !state.workW) return;
 
     var my = ++renderToken;
     var canvas;
@@ -1530,8 +1877,27 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
         mDims.textContent = canvas.width + ' × ' + canvas.height + ' px';
         mSize.textContent = fmtBytes(res.blob.size);
         mSize.className = ok ? 'good' : 'warn';
+
+        if (state.origSize > 0) {
+          var diff = res.blob.size - state.origSize;
+          var pct = Math.round(Math.abs(diff) / state.origSize * 100);
+          if (diff < 0) {
+            mSave.textContent = '-' + pct + '% smaller';
+            mSave.className = 'good';
+          } else if (diff > 0) {
+            mSave.textContent = '+' + pct + '% larger';
+            mSave.className = 'warn';
+          } else {
+            mSave.textContent = 'Same size';
+            mSave.className = '';
+          }
+        } else {
+          mSave.textContent = '—';
+          mSave.className = '';
+        }
+
         mFmt.textContent = labelFor(state.format) +
-          (state.format === 'image/jpeg' ? '' : ' · ' + (state.shape === 'circle' ? 'transparent' : 'alpha'));
+          (state.format === 'image/jpeg' ? '' : ' · ' + (state.shape === 'rect' ? 'alpha' : state.shape));
         mNote.textContent = res.note || '—';
 
         dlBtn.disabled = false;
@@ -1542,7 +1908,9 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
         state.blob = null;
         mNote.textContent = 'encoding failed';
         mSize.textContent = '—';
+        mSave.textContent = '—';
         mSize.className = '';
+        mSave.className = '';
         dlBtn.disabled = true;
         copyBtn.disabled = true;
       })
@@ -1554,17 +1922,24 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   /* ============================================================
      DOWNLOAD / COPY / RESET
   ============================================================ */
+  outNameIn.addEventListener('input', function () {
+    state.customOutName = true;
+  });
+
   dlBtn.addEventListener('click', function () {
     if (!state.blob) return;
+    var base = (outNameIn.value || '').trim().replace(/[\\/:*?"<>|]+/g, '-') || (state.fileName + '-cropflow');
+    var ext = extFor(state.format);
+    var dlName = base.toLowerCase().endsWith('.' + ext) ? base : (base + '.' + ext);
     var url = URL.createObjectURL(state.blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = state.fileName + '-cropflow.' + extFor(state.format);
+    a.download = dlName;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 3000);
-    toast('Saved · ' + fmtBytes(state.blob.size));
+    toast('Saved ' + dlName + ' · ' + fmtBytes(state.blob.size));
   });
 
   copyBtn.addEventListener('click', function () {
@@ -1575,11 +1950,9 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     }
     var type = state.blob.type || state.format;
     try {
-      var item = new ClipboardItem((function () {
-        var o = {};
-        o[type] = state.blob;
-        return o;
-      })());
+      var o = {};
+      o[type] = state.blob;
+      var item = new ClipboardItem(o);
       navigator.clipboard.write([item]).then(function () {
         toast('Image copied to clipboard');
       }).catch(function () {
@@ -1590,9 +1963,42 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
     }
   });
 
-  function resetTool() {
-    state.img = null;
+  function resetEdits() {
+    if (!state.rawImg) return;
+    state.rotDeg = 0;
+    state.straightenDeg = 0;
+    state.flipH = false;
+    state.flipV = false;
+    state.crop = { x: 0, y: 0, w: 1, h: 1 };
+    state.aspect = null;
+    state.aspectKey = 'free';
+    state.sizeLocked = false;
+    state.shape = 'rect';
+    state.radiusPct = 14;
+    radiusRange.value = '14';
+    radiusVal.textContent = '14%';
+    radiusWrap.hidden = true;
+    setSeg(shapeSeg, 'rect');
+    state.targetKB = 0;
+    targetOn.checked = false;
+    targetWrap.hidden = true;
+    if (!state.customOutName) outNameIn.value = state.fileName + '-cropflow';
+    updateAspectChips();
+    syncAlphaTip();
+    rebuildWorkCanvas();
+    toast('Edits reset');
+  }
+
+  function closeTool() {
+    if (state.url) { try { URL.revokeObjectURL(state.url); } catch (e) {} }
+    state.rawImg = null;
+    state.workCanvas = null;
+    state.url = null;
     state.blob = null;
+    state.rotDeg = 0;
+    state.straightenDeg = 0;
+    state.flipH = false;
+    state.flipV = false;
     state.crop = { x: 0, y: 0, w: 1, h: 1 };
     state.aspect = null;
     state.aspectKey = 'free';
@@ -1608,6 +2014,8 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   }
 
   newBtn.addEventListener('click', function () { fileInput.click(); });
+  resetAllBtn.addEventListener('click', resetEdits);
+  clearFileBtn.addEventListener('click', closeTool);
 
   /* ============================================================
      FILE INPUT / DROPZONE / PASTE
@@ -1622,23 +2030,31 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
 
   fileInput.addEventListener('change', function () {
     if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+    fileInput.value = '';
   });
 
-  ['dragenter', 'dragover'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      e.preventDefault();
-      if (!editorSec.hidden || true) dropzone.classList.add('drag');
-    });
+  document.addEventListener('dragenter', function (e) {
+    e.preventDefault();
+    if (!dropSec.hidden) dropzone.classList.add('drag');
+    else stage.classList.add('drag-over');
   });
-  ['dragleave', 'dragend'].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      if (e.target === document || e.relatedTarget === null) dropzone.classList.remove('drag');
-    });
+  document.addEventListener('dragover', function (e) {
+    e.preventDefault();
   });
-  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('dragleave', function (e) {
+    if (e.target === document || e.relatedTarget === null) {
+      dropzone.classList.remove('drag');
+      stage.classList.remove('drag-over');
+    }
+  });
+  document.addEventListener('dragend', function () {
+    dropzone.classList.remove('drag');
+    stage.classList.remove('drag-over');
+  });
   document.addEventListener('drop', function (e) {
     e.preventDefault();
     dropzone.classList.remove('drag');
+    stage.classList.remove('drag-over');
     var dt = e.dataTransfer;
     if (dt && dt.files && dt.files[0]) loadFile(dt.files[0]);
   });
@@ -1666,7 +2082,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   }
   function closeModalFn() {
     scrim.classList.remove('open');
-    setTimeout(function () { scrim.hidden = true; }, 400);
+    setTimeout(function () { scrim.hidden = true; }, 360);
     infoBtn.focus();
   }
   infoBtn.addEventListener('click', openModal);
@@ -1681,7 +2097,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   ============================================================ */
   var resizeTimer = null;
   window.addEventListener('resize', function () {
-    if (!state.img) return;
+    if (!state.workCanvas) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       fitStage();
@@ -1694,7 +2110,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
      KEYBOARD NUDGE FOR CROP
   ============================================================ */
   cropbox.addEventListener('keydown', function (e) {
-    if (!state.img) return;
+    if (!state.workCanvas) return;
     var step = e.shiftKey ? 0.05 : 0.01;
     var c = state.crop;
     var moved = true;
@@ -1719,6 +2135,7 @@ input[type=color]{width:44px;height:32px;padding:2px;border:1px solid var(--outl
   qVal.textContent = qRange.value + '%';
   radiusVal.textContent = radiusRange.value + '%';
   updateAspectChips();
+  syncFormatUI();
 
 })();
 </script>
