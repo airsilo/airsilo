@@ -138,17 +138,36 @@ main.wrap{flex:1 0 auto;padding-top:28px;padding-bottom:64px}
 
 .mob-toggle{display:none}
 .mob-drawer{
-  border-top:1px solid var(--outline-variant);background:rgba(7,11,9,.96);padding:12px 18px 18px;
+  border-top:1px solid var(--outline-variant);background:rgba(7,11,9,.96);padding:12px 16px 16px;
 }
-.mob-drawer-links{display:flex;flex-wrap:wrap;gap:8px}
+.mob-drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:1180px;margin:0 auto}
 .mob-drawer-links a{
-  font-size:.875rem;font-weight:600;padding:8px 14px;border-radius:var(--r-full);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.875rem;font-weight:600;padding:10px 14px;border-radius:var(--r-md);
   background:var(--surface-container-high);border:1px solid var(--outline-variant);color:var(--on-surface-variant);
 }
-.mob-drawer-links a:hover{color:var(--primary);border-color:var(--primary)}
+.mob-drawer-links a:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
 @media(max-width:860px){
   .nav-links{display:none}
   .mob-toggle{display:grid}
+}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  .navbar-inner{height:62px;gap:8px}
+  .brand{gap:8px;font-size:1.06rem;min-width:0}
+  .brand-icon{width:34px;height:34px;border-radius:10px;flex-shrink:0}
+  .brand-tag{font-size:.6rem;padding:2px 6px}
+  .nav-actions{gap:6px}
+  .icon-btn{width:36px;height:36px}
+}
+@media(max-width:520px){
+  .nav-actions .nav-add-label{display:none}
+  .nav-actions .nav-add-btn{width:36px;height:36px;padding:0;justify-content:center}
+  .ctrl-row .field{width:100%;justify-content:space-between}
+  .ctrl-row .field select,.ctrl-row .field input[type="text"]{flex:1 1 160px;min-width:0;max-width:62%}
+}
+@media(max-width:420px){
+  .brand-tag{display:none}
 }
 
 /* Badges & Hero */
@@ -438,9 +457,9 @@ main.wrap{flex:1 0 auto;padding-top:28px;padding-bottom:64px}
       <button class="icon-btn" id="infoBtn" type="button" aria-label="About PaperFlow Beta 2" aria-haspopup="dialog">
         <span class="ms" aria-hidden="true">info</span>
       </button>
-      <label for="file" class="btn btn-filled btn-sm" style="cursor:pointer">
+      <label for="file" class="btn btn-filled btn-sm nav-add-btn" aria-label="Add files" style="cursor:pointer">
         <span class="ms" aria-hidden="true">upload_file</span>
-        <span>Add files</span>
+        <span class="nav-add-label">Add files</span>
       </label>
       <button class="icon-btn mob-toggle" id="mobMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobDrawer">
         <span class="ms" aria-hidden="true">menu</span>
@@ -727,16 +746,23 @@ var mobMenuBtn  = document.getElementById('mobMenuBtn');
 var mobDrawer   = document.getElementById('mobDrawer');
 
 if(mobMenuBtn && mobDrawer){
-  mobMenuBtn.addEventListener('click', function(){
-    var open = mobDrawer.hidden;
-    mobDrawer.hidden = !open;
+  var mobIcon=mobMenuBtn.querySelector('.ms');
+  function setMobDrawer(open){
+    mobDrawer.hidden=!open;
     mobMenuBtn.setAttribute('aria-expanded', String(open));
+    if(mobIcon) mobIcon.textContent=open?'close':'menu';
+  }
+  mobMenuBtn.addEventListener('click', function(){
+    setMobDrawer(mobDrawer.hidden);
   });
   mobDrawer.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){
-      mobDrawer.hidden = true;
-      mobMenuBtn.setAttribute('aria-expanded', 'false');
-    });
+    a.addEventListener('click', function(){ setMobDrawer(false); });
+  });
+  document.addEventListener('click', function(e){
+    if(!mobDrawer.hidden && !e.target.closest('#navbar')) setMobDrawer(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && !mobDrawer.hidden) setMobDrawer(false);
   });
 }
 
