@@ -1457,6 +1457,26 @@
             </svg>
           );
 
+        case 'trimflux':
+          return (
+            <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id={gid} x1="6" y1="8" x2="30" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#F472B6" />
+                  <stop offset="0.36" stopColor="#C084FC" />
+                  <stop offset="0.70" stopColor="#22D3EE" />
+                  <stop offset="1" stopColor="#BEF264" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M8 16v4M13 11v14M18 6.5v23M23 11v14M28 16v4"
+                stroke={`url(#${gid})`}
+                strokeWidth="3.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          );
+
         default:
           return (
             <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -1492,6 +1512,39 @@
               onError={() => setSrcIndex((prev) => prev + 1)}
               style={{ width: '100%', display: 'block', maxHeight: 340, objectFit: 'contain', background: '#070b09' }}
             />
+          </div>
+        );
+      }
+
+      if (tool.livePreviewUrl) {
+        return (
+          <div className="screenshot-frame">
+            <div className="screenshot-topbar">
+              <span>{tool.openUrl || tool.livePreviewUrl} — Live Interactive Preview</span>
+              <a
+                href={tool.openUrl || tool.livePreviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#bef264', fontWeight: 600, textDecoration: 'none' }}
+              >
+                Open Fullscreen ↗
+              </a>
+            </div>
+            <div style={{ position: 'relative', width: '100%', height: 320, overflow: 'hidden', background: '#070b09' }}>
+              <iframe
+                src={tool.livePreviewUrl}
+                title={`${tool.name} live preview`}
+                loading="lazy"
+                style={{
+                  width: '142.86%',
+                  height: 457,
+                  border: 0,
+                  transform: 'scale(0.7)',
+                  transformOrigin: 'top left',
+                  display: 'block',
+                }}
+              />
+            </div>
           </div>
         );
       }
@@ -1559,6 +1612,30 @@
         filename: 'WaveFlux-audio-converter.html',
         screenshotUrl: './admin/assets/uploads/aud-conv.webp',
         screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/aud-conv.webp`,
+      },
+      {
+        id: 'trimflux',
+        name: 'TrimFlux',
+        type: 'html',
+        version: 'v1.0',
+        size: '~210 KB',
+        isBeta: false,
+        tagline: 'Cut, trim, and join audio tracks locally with lossless WAV, FLAC & MP3 export.',
+        description: 'TrimFlux lets you cut audio clips, join multiple tracks together, and export cleanly to WAV, FLAC, or MP3 — 100% offline inside your browser with zero uploads.',
+        features: [
+          'Precision audio cutter & multi-clip track joiner',
+          'Export to WAV, FLAC, and MP3 locally',
+          'Interactive waveform selection & region preview',
+          'Single standalone offline HTML file'
+        ],
+        engine: 'Web Audio / Local Encoder',
+        openUrl: './tools/audio-trimmer.html',
+        downloadUrl: './tools/audio-trimmer.html',
+        downloadFallbackUrl: `${RAW_REPO}/tools/audio-trimmer.html`,
+        filename: 'TrimFlux-audio-trimmer.html',
+        screenshotUrl: './admin/assets/uploads/audio-trimmer.webp',
+        screenshotFallbackUrl: `${RAW_REPO}/admin/assets/uploads/audio-trimmer.webp`,
+        livePreviewUrl: './tools/audio-trimmer.html',
       },
       {
         id: 'pixflux',
@@ -2530,6 +2607,185 @@
        PLUGGABLE EXTENSIONS ZONE
        Paste future generated babel script snippets right below!
        ========================================================================= -->
+  <script type="text/babel">
+    (() => {
+      const { useState, useSyncExternalStore } = React;
+
+      const TrimFluxSection = ({ onSelectTool, onToast }) => {
+        useSyncExternalStore(window.AirSilo.subscribe, window.AirSilo.getVersion);
+        const [viewMode, setViewMode] = useState('image');
+        const [imgIdx, setImgIdx] = useState(0);
+
+        const tool = window.AirSilo.getTools().find((t) => t.id === 'trimflux');
+        if (!tool) return null;
+
+        const imgCandidates = [tool.screenshotUrl, tool.screenshotFallbackUrl].filter(Boolean);
+        const activeImg = imgCandidates[imgIdx];
+        const showLiveFrame = viewMode === 'live' || !activeImg;
+        const { ToolLogo } = window.AirSilo.Components || {};
+
+        return (
+          <section id="trimflux-spotlight" className="section" style={{ paddingTop: 24 }}>
+            <div className="container">
+              <div className="section-head">
+                <div>
+                  <span className="section-kicker">Audio Editor · Featured Tool</span>
+                  <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <span className="tool-logo-wrap" style={{ width: 44, height: 44 }}>
+                      {ToolLogo ? <ToolLogo id="trimflux" size={28} /> : null}
+                    </span>
+                    <span>TrimFlux — Audio Cutter &amp; Joiner</span>
+                  </h2>
+                  <p className="section-desc">
+                    Trim segments cleanly, join multiple tracks together, and export to <strong>WAV</strong>, <strong>FLAC</strong>, or <strong>MP3</strong> — 100% offline inside your browser.
+                  </p>
+                </div>
+
+                {activeImg && (
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className={`filter-tab ${viewMode === 'image' ? 'active' : ''}`}
+                      onClick={() => setViewMode('image')}
+                    >
+                      Screenshot
+                    </button>
+                    <button
+                      type="button"
+                      className={`filter-tab ${viewMode === 'live' ? 'active' : ''}`}
+                      onClick={() => setViewMode('live')}
+                    >
+                      Live Preview
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: 24,
+                  alignItems: 'stretch',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border-strong)',
+                  borderRadius: 'var(--radius-lg)',
+                  padding: 22,
+                  boxShadow: 'var(--shadow-md)',
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
+                  <div>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
+                      <span className="badge badge-version">{tool.version}</span>
+                      <span className="badge badge-html">Standalone HTML</span>
+                      <span className="offline-chip">
+                        <span>●</span>
+                        <span>WAV · FLAC · MP3</span>
+                      </span>
+                    </div>
+
+                    <p style={{ color: 'var(--text-muted)', marginTop: 0, fontSize: '0.96rem' }}>
+                      {tool.description}
+                    </p>
+
+                    <ul className="feature-list" style={{ marginTop: 14 }}>
+                      {(tool.features || []).map((feat, idx) => (
+                        <li key={idx} className="feature-item">
+                          <span style={{ color: '#bef264', fontWeight: 700 }}>✓</span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <a
+                      href={tool.openUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      Open TrimFlux
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() =>
+                        window.AirSilo.forceDownload(
+                          tool.downloadUrl,
+                          tool.filename,
+                          onToast,
+                          tool.downloadFallbackUrl
+                        )
+                      }
+                    >
+                      Download HTML
+                    </button>
+                    {onSelectTool && (
+                      <button
+                        type="button"
+                        className="btn btn-soft"
+                        onClick={() => onSelectTool(tool)}
+                      >
+                        Details
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="screenshot-frame" style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="screenshot-topbar">
+                    <span>tools/audio-trimmer.html — {showLiveFrame ? 'Live Preview' : 'Live Screenshot'}</span>
+                    <a
+                      href={tool.openUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: '#bef264', fontWeight: 600, textDecoration: 'none' }}
+                    >
+                      Open Fullscreen ↗
+                    </a>
+                  </div>
+
+                  {!showLiveFrame ? (
+                    <img
+                      src={activeImg}
+                      alt="TrimFlux audio cutter and joiner screenshot"
+                      onError={() => setImgIdx((prev) => prev + 1)}
+                      style={{ width: '100%', height: 320, objectFit: 'contain', background: '#070b09', display: 'block' }}
+                    />
+                  ) : (
+                    <div style={{ position: 'relative', width: '100%', height: 320, overflow: 'hidden', background: '#070b09' }}>
+                      <iframe
+                        src={tool.openUrl}
+                        title="TrimFlux Live Screenshot Preview"
+                        loading="lazy"
+                        style={{
+                          width: '142.86%',
+                          height: 457,
+                          border: 0,
+                          transform: 'scale(0.7)',
+                          transformOrigin: 'top left',
+                          display: 'block',
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      };
+
+      window.AirSilo.registerSection({
+        id: 'trimflux-spotlight',
+        order: 22,
+        navLabel: 'TrimFlux',
+        Component: TrimFluxSection,
+      });
+    })();
+  </script>
 
 </body>
 </html>
